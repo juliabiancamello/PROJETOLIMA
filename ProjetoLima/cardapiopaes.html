@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="h-full">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pães Artesanais | Padaria Pão Dourado</title>
+<!-- Tailwind CSS CDN -->
+<link rel="stylesheet" href="cardapiopaes.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Google Fonts for Editorial Bakery Aesthetics -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Lato:ital,wght@0,300;0,400;0,700;1,300&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        'bakery-dark': '#22140A',
+        'bakery-espresso': '#3A2314',
+        'bakery-cream': '#F5ECE1',
+        'bakery-cream-light': '#FAF4EC',
+        'bakery-tab-inactive': '#E8DACB',
+        'bakery-gold': '#C8963E',
+        'bakery-terracotta': '#C05621',
+        'bakery-accent': '#D97000',
+        'bakery-subtext': '#6E5545',
+      },
+      fontFamily: {
+        'serif-title': ['"Playfair Display"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+        'serif-sub': ['"Cormorant Garamond"', 'serif'],
+        'sans-body': ['Lato', 'Montserrat', 'sans-serif'],
+        'sans-clean': ['Montserrat', 'Inter', 'sans-serif'],
+      }
+    }
+  }
+}
+</script>
+</head>
+<body class="h-full bg-bakery-cream-light text-white font-sans-body antialiased selection:bg-bakery-gold selection:text-bakery-dark relative overflow-x-hidden">
+
+<!-- Wrapper com fundo creme para conectar naturalmente com as outras seções -->
+<div class="w-full bg-bakery-cream-light pt-12 pb-16 px-4 sm:px-8 md:px-12">
+
+  <!-- Cartão arredondado da seção de Pães Artesanais -->
+  <section id="heroSection" class="relative w-full max-w-7xl mx-auto min-h-[600px] flex items-center hero-bg overflow-hidden rounded-3xl shadow-xl px-6 sm:px-12 md:px-16 lg:px-20 py-16">
+    
+    <!-- Brilho quente sutil -->
+    <div class="absolute inset-0 pointer-events-none bg-gradient-to-tr from-transparent via-amber-300/5 to-amber-100/10"></div>
+
+    <!-- BLOCO DE CONTEÚDO -->
+    <div class="relative z-20 max-w-lg lg:max-w-xl my-auto">
+      <div class="mb-3 sm:mb-5">
+        <span class="inline-block border-b border-amber-200/50 pb-1 font-sans-body font-normal text-amber-200/90 text-xs sm:text-sm md:text-base tracking-widest uppercase">
+          Pães Artesanais
+        </span>
+      </div>
+
+      <h1 class="font-serif-title font-bold text-white text-4xl sm:text-5xl md:text-6xl lg:text-[4rem] leading-[1.12] tracking-tight mb-6 drop-shadow-md">
+        Pães artesanais<br>
+        feitos com amor
+      </h1>
+
+      <p class="font-sans-body font-light text-bakery-cream/90 text-sm sm:text-base md:text-lg leading-relaxed mb-8 max-w-md">
+        Ingredientes selecionados, fermentação natural e muito carinho em cada receita.
+      </p>
+
+      <div>
+        <button onclick="openMenuModal()" class="btn-cardapio inline-flex items-center space-x-3 px-6 py-3.5 sm:px-8 sm:py-4 rounded-md text-xs sm:text-sm font-sans-clean font-semibold tracking-[0.14em] text-white uppercase group cursor-pointer shadow-lg">
+          <span>VER CARDÁPIO</span>
+          <span class="arrow-icon transition-transform duration-300 text-base font-bold">→</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Card Flutuante (Canto Inferior Direito) -->
+    <div class="hidden md:flex absolute right-8 bottom-8 z-20 items-center space-x-3 bg-bakery-espresso/85 backdrop-blur-md border border-amber-800/40 p-3.5 rounded-xl shadow-2xl text-bakery-cream">
+      <div class="w-9 h-9 rounded-full bg-amber-700/30 border border-amber-500/30 flex items-center justify-center text-lg">
+        🥖
+      </div>
+      <div class="pr-2">
+        <span class="block font-serif-title font-bold text-xs text-amber-200">Padaria Artesanal</span>
+        <span class="block font-sans-body text-[11px] text-bakery-cream/70">Fermentação Natural & Forno Quente</span>
+      </div>
+      <button onclick="toggleCustomizer()" class="text-[11px] bg-white/10 hover:bg-white/20 px-2.5 py-1.5 rounded transition-colors text-amber-100" title="Trocar Fundo">
+        📷 Trocar Fundo
+      </button>
+    </div>
+
+  </section>
+</div>
+
+<!-- BACKGROUND CUSTOMIZER MODAL -->
+<div id="customizerModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300">
+  <div class="bg-bakery-dark border border-amber-800/50 p-6 rounded-xl max-w-md w-full text-bakery-cream shadow-2xl">
+    <h3 class="font-serif-title text-xl font-bold text-white mb-2">Alterar Imagem de Fundo</h3>
+    <p class="text-xs text-bakery-subtext mb-4">Escolha uma das sugestões ou insira a URL de sua imagem de preferência:</p>
+    <input type="text" id="bgUrlInput" placeholder="https://exemplo.com/imagem.jpg" class="w-full bg-bakery-espresso border border-amber-900/60 rounded p-2.5 text-xs text-white mb-4 focus:outline-none focus:border-amber-500">
+    <div class="space-y-2 mb-5">
+      <button onclick="setBg('fundo_paes.jpg')" class="w-full text-left text-xs bg-amber-950/40 hover:bg-amber-900/50 p-2.5 rounded border border-amber-900/30 flex items-center justify-between">
+        <span>🥖 Pães Rústicos & Cestas (Padrão)</span>
+        <span class="text-amber-400">✓</span>
+      </button>
+      <button onclick="setBg('https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=2000&auto=format&fit=crop')" class="w-full text-left text-xs bg-amber-950/40 hover:bg-amber-900/50 p-2.5 rounded border border-amber-900/30">
+        🥐 Pães Artesanais & Fornada
+      </button>
+      <button onclick="setBg('https://images.unsplash.com/photo-1586444248902-2f64eddc13df?q=80&w=2000&auto=format&fit=crop')" class="w-full text-left text-xs bg-amber-950/40 hover:bg-amber-900/50 p-2.5 rounded border border-amber-900/30">
+        🍞 Pão Sourdough & Grãos
+      </button>
+    </div>
+    <div class="flex justify-end space-x-2">
+      <button onclick="applyCustomBg()" class="px-4 py-2 bg-amber-700 hover:bg-amber-600 rounded text-xs font-semibold text-white">Aplicar</button>
+      <button onclick="toggleCustomizer()" class="px-4 py-2 bg-neutral-800 hover:bg-neutral-700 rounded text-xs text-neutral-300">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<!-- INTERACTIVE CARDÁPIO MODAL -->
+<div id="cardapioModal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 opacity-0 pointer-events-none transition-all duration-300">
+  <div class="relative w-full max-w-5xl bg-bakery-cream text-bakery-dark rounded-2xl p-6 sm:p-10 shadow-2xl max-h-[92vh] overflow-y-auto border border-amber-200/60">
+    <!-- Close Button (X) -->
+    <button onclick="closeMenuModal()" class="absolute top-5 right-5 text-bakery-espresso/60 hover:text-bakery-dark text-3xl font-light w-10 h-10 flex items-center justify-center rounded-full hover:bg-black/5 transition-all cursor-pointer" title="Fechar (Esc)">
+      &times;
+    </button>
+
+    <!-- MODAL HEADER -->
+    <div class="text-center mb-8">
+      <div class="inline-flex items-center justify-center space-x-2 mb-3">
+        <svg class="w-6 h-6 text-amber-700 fill-current" viewBox="0 0 24 24">
+          <path d="M12,2C11.5,4 10,6 8,7C10,8 11.5,10 12,12C12.5,10 14,8 16,7C14,6 12.5,4 12,2M6,9C5.5,11 4,13 2,14C4,15 5.5,17 6,19C6.5,17 8,15 10,14C8,13 6.5,11 6,9M18,9C17.5,11 16,13 14,14C16,15 17.5,17 18,19C18.5,17 20,15 22,14C20,13 18.5,11 18,9Z"/>
+        </svg>
+        <span class="font-serif-title font-bold text-sm sm:text-base tracking-[0.2em] uppercase text-[#4A3222]">PÃO DOURADO</span>
+      </div>
+
+      <h2 class="font-serif-title text-3xl sm:text-4xl md:text-[2.6rem] font-bold text-[#2C180C] leading-tight mb-2">
+        Cardápio de Pães Artesanais
+      </h2>
+
+      <p class="font-sans-body text-xs sm:text-sm text-bakery-subtext max-w-xl mx-auto font-normal">
+        Pães de fermentação natural, baguetes crocantes e receitas tradicionais assadas diariamente
+      </p>
+
+      <!-- FILTER CATEGORY PILLS -->
+      <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mt-6">
+        <button onclick="filterCategory('todos', this)" class="tab-pill active-tab px-5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-bakery-espresso text-white shadow-sm cursor-pointer">
+          Todos
+        </button>
+        <button onclick="filterCategory('rusticos', this)" class="tab-pill px-5 py-2 rounded-full text-xs sm:text-sm font-medium bg-bakery-tab-inactive hover:bg-[#DFCDBB] text-[#4A3222] cursor-pointer">
+          Fermentação Natural
+        </button>
+        <button onclick="filterCategory('tradicionais', this)" class="tab-pill px-5 py-2 rounded-full text-xs sm:text-sm font-medium bg-bakery-tab-inactive hover:bg-[#DFCDBB] text-[#4A3222] cursor-pointer">
+          Tradicionais & Baguetes
+        </button>
+        <button onclick="filterCategory('especiais', this)" class="tab-pill px-5 py-2 rounded-full text-xs sm:text-sm font-medium bg-bakery-tab-inactive hover:bg-[#DFCDBB] text-[#4A3222] cursor-pointer">
+          Especiais & Recheados
+        </button>
+      </div>
+    </div>
+
+    <!-- MENU CARDS GRID -->
+    <div id="menuGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 mb-8">
+      <!-- 1 -->
+      <div class="menu-item rusticos card-anim bg-white rounded-2xl p-5 shadow-[0_2px_12px_rgba(0,0,0,0.03)] border border-[#E6D8C9]/70 flex flex-col justify-between">
+        <div>
+          <div class="flex justify-between items-baseline mb-1.5">
+            <h3 class="font-serif-title font-bold text-base sm:text-lg text-[#2C180C]">Sourdough Tradicional</h3>
+            <span class="font-sans-body font-bold text-sm sm:text-base text-bakery-terracotta ml-3 shrink-0">R$ 22,00</span>
+          </div>
+          <p class="font-sans-body text-xs sm:text-sm text-bakery-subtext leading-relaxed">
+            Fermentação lenta de 36 horas, casca crocante e miolo aerado.
+          </p>
+        </div>
+      </div>
+      <!-- 2 -->
+      <div class="menu-item tradicionais card-anim bg-white rounded-2xl p-5 shadow-[0_2px_12px_rgba(0,0,0,0.03)] border border-[#E6D8C9]/70 flex flex-col justify-between">
+        <div>
+          <div class="flex justify-between items-baseline mb-1.5">
+            <h3 class="font-serif-title font-bold text-base sm:text-lg text-[#2C180C]">Baguete Francesa</h3>
+            <span class="font-sans-body font-bold text-sm sm:text-base text-bakery-terracotta ml-3 shrink-0">R$ 9,50</span>
+          </div>
+          <p class="font-sans-body text-xs sm:text-sm text-bakery-subtext leading-relaxed">
+            Leve, dourada e crocante, assada na pedra.
+          </p>
+        </div>
+      </div>
+      <!-- 3 -->
+      <div class="menu-item rusticos card-anim bg-white rounded-2xl p-5 shadow-[0_2px_12px_rgba(0,0,0,0.03)] border border-[#E6D8C9]/70 flex flex-col justify-between">
+        <div>
+          <div class="flex justify-between items-baseline mb-1.5">
+            <h3 class="font-serif-title font-bold text-base sm:text-lg text-[#2C180C]">Pão Integral Multigrãos</h3>
+            <span class="font-sans-body font-bold text-sm sm:text-base text-bakery-terracotta ml-3 shrink-0">R$ 24,00</span>
+          </div>
+          <p class="font-sans-body text-xs sm:text-sm text-bakery-subtext leading-relaxed">
+            Com linhaça, girassol, gergelim e aveia.
+          </p>
+        </div>
+      </div>
+      <!-- 4 -->
+      <div class="menu-item especiais card-anim bg-white rounded-2xl p-5 shadow-[0_2px_12px_rgba(0,0,0,0.03)] border border-[#E6D8C9]/70 flex flex-col justify-between">
+        <div>
+          <div class="flex justify-between items-baseline mb-1.5">
+            <h3 class="font-serif-title font-bold text-base sm:text-lg text-[#2C180C]">Ciabatta de Azeitonas</h3>
+            <span class="font-sans-body font-bold text-sm sm:text-base text-bakery-terracotta ml-3 shrink-0">R$ 14,00</span>
+          </div>
+          <p class="font-sans-body text-xs sm:text-sm text-bakery-subtext leading-relaxed">
+            Azeite extra virgem e azeitonas pretas selecionadas.
+          </p>
+        </div>
+      </div>
+      <!-- 5 -->
+      <div class="menu-item especiais card-anim bg-white rounded-2xl p-5 shadow-[0_2px_12px_rgba(0,0,0,0.03)] border border-[#E6D8C9]/70 flex flex-col justify-between">
+        <div>
+          <div class="flex justify-between items-baseline mb-1.5">
+            <h3 class="font-serif-title font-bold text-base sm:text-lg text-[#2C180C]">Focaccia de Alecrim e Flor de Sal</h3>
+            <span class="font-sans-body font-bold text-sm sm:text-base text-bakery-terracotta ml-3 shrink-0">R$ 18,50</span>
+          </div>
+          <p class="font-sans-body text-xs sm:text-sm text-bakery-subtext leading-relaxed">
+            Massa macia regada com azeite e alecrim fresco.
+          </p>
+        </div>
+      </div>
+      <!-- 6 -->
+      <div class="menu-item tradicionais card-anim bg-white rounded-2xl p-5 shadow-[0_2px_12px_rgba(0,0,0,0.03)] border border-[#E6D8C9]/70 flex flex-col justify-between">
+        <div>
+          <div class="flex justify-between items-baseline mb-1.5">
+            <h3 class="font-serif-title font-bold text-base sm:text-lg text-[#2C180C]">Brioche Amanteigado</h3>
+            <span class="font-sans-body font-bold text-sm sm:text-base text-bakery-terracotta ml-3 shrink-0">R$ 19,00</span>
+          </div>
+          <p class="font-sans-body text-xs sm:text-sm text-bakery-subtext leading-relaxed">
+            Macio, levemente adocicado e feito com manteiga pura.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER BANNER -->
+    <div class="bg-bakery-espresso text-white rounded-xl p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-lg">
+      <div class="text-center sm:text-left">
+        <span class="block text-xs font-bold uppercase text-amber-400 tracking-widest mb-1">FORNADAS DIÁRIAS</span>
+        <p class="text-xs sm:text-sm text-bakery-cream/80 font-light">Reserve seus pães artesanais quentinhos pelo WhatsApp</p>
+      </div>
+      <button onclick="sendWhatsAppOrder()" class="w-full sm:w-auto bg-bakery-accent hover:bg-amber-600 text-white font-sans-clean text-xs font-bold tracking-wider uppercase px-6 py-3.5 rounded-lg transition-colors shadow-md flex items-center justify-center space-x-2 shrink-0 cursor-pointer">
+        <span>📱 PEDIR PELO WHATSAPP</span>
+      </button>
+    </div>
+
+    <!-- TOAST FEEDBACK MESSAGE -->
+    <div id="toastMessage" class="hidden mt-3 text-center text-xs font-semibold text-amber-900 bg-amber-100/90 p-2.5 rounded-lg">
+      ✓ Pedido copiado com sucesso! Abra o WhatsApp para enviar.
+    </div>
+  </div>
+</div>
+
+<!-- JAVASCRIPT LOGIC -->
+<script>
+function openMenuModal() {
+  const modal = document.getElementById('cardapioModal');
+  modal.classList.remove('opacity-0', 'pointer-events-none');
+  document.body.style.overflow = 'hidden';
+}
+function closeMenuModal() {
+  const modal = document.getElementById('cardapioModal');
+  modal.classList.add('opacity-0', 'pointer-events-none');
+  document.body.style.overflow = 'auto';
+}
+function toggleCustomizer() {
+  const modal = document.getElementById('customizerModal');
+  modal.classList.toggle('opacity-0');
+  modal.classList.toggle('pointer-events-none');
+}
+function setBg(url) {
+  const hero = document.getElementById('heroSection');
+  hero.style.backgroundImage = `linear-gradient(108deg, rgba(30, 16, 8, 0.82) 0%, rgba(42, 22, 10, 0.55) 42%, rgba(20, 10, 5, 0.20) 78%, rgba(0, 0, 0, 0.08) 100%), url('${url}')`;
+  toggleCustomizer();
+}
+function applyCustomBg() {
+  const input = document.getElementById('bgUrlInput').value.trim();
+  if (input) setBg(input);
+}
+function filterCategory(category, clickedBtn) {
+  const items = document.querySelectorAll('.menu-item');
+  const tabs = document.querySelectorAll('.tab-pill');
+  tabs.forEach(tab => {
+    tab.classList.remove('bg-bakery-espresso', 'text-white', 'shadow-sm');
+    tab.classList.add('bg-bakery-tab-inactive', 'text-[#4A3222]', 'hover:bg-[#DFCDBB]');
+  });
+  clickedBtn.classList.remove('bg-bakery-tab-inactive', 'text-[#4A3222]', 'hover:bg-[#DFCDBB]');
+  clickedBtn.classList.add('bg-bakery-espresso', 'text-white', 'shadow-sm');
+
+  items.forEach(item => {
+    if (category === 'todos' || item.classList.contains(category)) {
+      item.style.display = 'flex';
+      setTimeout(() => {
+        item.style.opacity = '1';
+        item.style.transform = 'scale(1)';
+      }, 50);
+    } else {
+      item.style.opacity = '0';
+      item.style.transform = 'scale(0.96)';
+      setTimeout(() => {
+        item.style.display = 'none';
+      }, 200);
+    }
+  });
+}
+function sendWhatsAppOrder() {
+  const text = "Olá! Gostaria de consultar e fazer um pedido do cardápio de Pães Artesanais da Padaria Pão Dourado.";
+  const dummy = document.createElement("textarea");
+  document.body.appendChild(dummy);
+  dummy.value = text;
+  dummy.select();
+  document.execCommand("copy");
+  document.body.removeChild(dummy);
+  const toast = document.getElementById('toastMessage');
+  toast.classList.remove('hidden');
+  setTimeout(() => toast.classList.add('hidden'), 4000);
+}
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    closeMenuModal();
+    const custModal = document.getElementById('customizerModal');
+    if (!custModal.classList.contains('opacity-0')) {
+      custModal.classList.add('opacity-0', 'pointer-events-none');
+    }
+  }
+});
+</script>
+</body>
+</html>

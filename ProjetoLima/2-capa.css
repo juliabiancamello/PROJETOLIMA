@@ -1,0 +1,118 @@
+* {
+
+::-webkit-scrollbar {
+width: 8px;
+}
+::-webkit-scrollbar-track {
+background: #F2E8DA;
+}
+::-webkit-scrollbar-thumb {
+background: #A89582;
+border-radius: 4px;
+}
+
+.hero-split-bg {
+background-color: #FBF6EE;
+background-image:
+linear-gradient(to right,
+#FBF6EE 0%,
+#FBF6EE 42%,
+rgba(251, 246, 238, 0.95) 48%,
+rgba(251, 246, 238, 0.65) 56%,
+rgba(251, 246, 238, 0.15) 68%,
+rgba(251, 246, 238, 0) 80%
+),
+url('fundo.webp');
+background-size: cover;
+background-position: right center;
+background-repeat: no-repeat;
+padding: 100px;
+transition: background-image 0.5s ease-in-out;
+}
+
+@media (max-width: 1023px) {
+.hero-split-bg {
+background-image:
+linear-gradient(to bottom,
+#FBF6EE 0%,
+#FBF6EE 45%,
+rgba(251, 246, 238, 0.88) 58%,
+rgba(251, 246, 238, 0.20) 75%,
+rgba(251, 246, 238, 0) 100%
+),
+url('fundo.webp');
+background-position: center bottom;
+}
+}
+
+.top-hanging-tab {
+position: absolute;
+top: 0;
+left: 48px;
+width: 180px;
+height: 16px;
+background-color: #FAF4EC;
+border-radius: 0 0 8px 8px;
+box-shadow: 0 4px 12px rgba(67, 54, 44, 0.08);
+z-index: 30;
+}
+@media (max-width: 640px) {
+.top-hanging-tab {
+left: 20px;
+width: 120px;
+height: 12px;
+}
+}
+
+.btn-saiba-mais {
+background-color: #43362C;
+color: #FFFFFF;
+transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+box-shadow: 0 4px 14px rgba(67, 54, 44, 0.18);
+}
+.btn-saiba-mais:hover {
+background-color: #2D231B;
+box-shadow: 0 8px 22px rgba(67, 54, 44, 0.30);
+transform: translateY(-2px);
+}
+.btn-saiba-mais:hover .arrow-icon {
+transform: translateX(5px);
+}
+
+.secao-hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Divide exatamente ao meio, sem sobreposição */
+  background-color: #FAF6F0; /* Cor de fundo creme */
+  margin-bottom: 60px; /* Cria espaço entre esta seção e a de baixo */
+  min-height: 550px; /* Aumenta a altura para dar mais respiro */
+}
+
+.coluna-texto {
+  padding: 80px 60px; /* Aumenta o espaçamento interno ao redor do texto */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.coluna-imagem {
+  background-image: url('sua-imagem-padaria.jpg');
+  background-size: cover;
+  background-position: center;
+  /* Certifique-se de não ter nenhum "linear-gradient" ou "mask-image" aqui */
+}
+
+.modal-fade-enter {
+animation: fadeInModal 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes fadeInModal {
+from {
+opacity: 0;
+transform: scale(0.96) translateY(12px);
+}
+to {
+opacity: 1;
+transform: scale(1) translateY(0);
+}
+
+}
+}

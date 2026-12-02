@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="h-full">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bebidas Artesanais | Padaria Pão Dourado</title>
+<!-- Tailwind CSS CDN -->
+ <link rel="stylesheet" href="cardapio-bebidas.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Google Fonts for Editorial Bakery & Coffee Aesthetics -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Lato:ital,wght@0,300;0,400;0,700;1,300&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+theme: {
+extend: {
+colors: {
+'bakery-dark': '#22140A',
+'bakery-espresso': '#3A2314',
+'bakery-cream': '#F5ECE1',
+'bakery-cream-light': '#FAF4EC',
+'bakery-tab-inactive': '#E8DACB',
+'bakery-gold': '#C8963E',
+'bakery-terracotta': '#C05621',
+'bakery-accent': '#D97000',
+'bakery-subtext': '#6E5545',
+},
+fontFamily: {
+'serif-title': ['"Playfair Display"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+'serif-sub': ['"Cormorant Garamond"', 'serif'],
+'sans-body': ['Lato', 'Montserrat', 'sans-serif'],
+'sans-clean': ['Montserrat', 'Inter', 'sans-serif'],
+}
+}
+}
+}
+</script>
+<body class="h-full bg-bakery-dark text-white font-sans-body antialiased selection:bg-bakery-gold selection:text-bakery-dark relative overflow-x-hidden">
+<!-- Top Left Hanging Accent Tab Header -->
+
+<!-- MAIN LANDING HERO SECTION (Matching image_abac23.jpg) -->
+<!-- Wrapper com fundo creme para conectar naturalmente com a seção de cima -->
+<div class="w-full bg-bakery-cream-light pt-12 pb-16 px-4 sm:px-8 md:px-12">
+
+  <!-- Cartão arredondado da seção de Bebidas -->
+  <section id="heroSection" class="relative w-full max-w-7xl mx-auto min-h-[600px] flex items-center hero-bg overflow-hidden rounded-3xl shadow-xl px-6 sm:px-12 md:px-16 lg:px-20 py-16">
+    
+    <!-- Brilho quente sutil -->
+    <div class="absolute inset-0 pointer-events-none bg-gradient-to-tr from-transparent via-amber-300/5 to-amber-100/10"></div>
+
+    <!-- BLOCO DE CONTEÚDO (Mantido igual ao seu) -->
+    <div class="relative z-20 max-w-lg lg:max-w-xl my-auto">
+      <div class="mb-3 sm:mb-5">
+        <span class="inline-block border-b border-amber-200/50 pb-1 font-sans-body font-normal text-amber-200/90 text-xs sm:text-sm md:text-base tracking-widest uppercase">
+          Bebidas Artesanais
+        </span>
+      </div>
+
+      <h1 class="font-serif-title font-bold text-white text-4xl sm:text-5xl md:text-6xl lg:text-[4rem] leading-[1.12] tracking-tight mb-6 drop-shadow-md">
+        Mais sabor<br>
+        para o seu dia
+      </h1>
+
+      <p class="font-sans-body font-light text-bakery-cream/90 text-sm sm:text-base md:text-lg leading-relaxed mb-8 max-w-md">
+        Cafés especiais, sucos naturais e muito mais. Bebidas feitas com ingredientes selecionados, para momentos ainda mais especiais.
+      </p>
+
+      <div>
+        <button onclick="openMenuModal()" class="btn-cardapio inline-flex items-center space-x-3 px-6 py-3.5 sm:px-8 sm:py-4 rounded-md text-xs sm:text-sm font-sans-clean font-semibold tracking-[0.14em] text-white uppercase group cursor-pointer shadow-lg">
+          <span>VER CARDÁPIO</span>
+          <span class="arrow-icon transition-transform duration-300 text-base font-bold">→</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Card Flutuante (Canto Inferior Direito) -->
+    <div class="hidden md:flex absolute right-8 bottom-8 z-20 items-center space-x-3 bg-bakery-espresso/85 backdrop-blur-md border border-amber-800/40 p-3.5 rounded-xl shadow-2xl text-bakery-cream">
+      <div class="w-9 h-9 rounded-full bg-amber-700/30 border border-amber-500/30 flex items-center justify-center text-lg">
+        ☕
+      </div>
+      <div class="pr-2">
+        <span class="block font-serif-title font-bold text-xs text-amber-200">Cafeteria Artesanal</span>
+        <span class="block font-sans-body text-[11px] text-bakery-cream/70">Grãos Selecionados & Frutas Frescas</span>
+      </div>
+      <button onclick="toggleCustomizer()" class="text-[11px] bg-white/10 hover:bg-white/20 px-2.5 py-1.5 rounded transition-colors text-amber-100" title="Trocar Fundo">
+        📷 Trocar Fundo
+      </button>
+    </div>
+
+  </section>
+</div>
+
+<!-- BACKGROUND CUSTOMIZER MODAL -->
+<div id="customizerModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300">
+<div class="bg-bakery-dark border border-amber-800/50 p-6 rounded-xl max-w-md w-full text-bakery-cream shadow-2xl">
+<h3 class="font-serif-title text-xl font-bold text-white mb-2">Alterar Imagem de Fundo</h3>
+<p class="text-xs text-bakery-subtext mb-4">Escolha uma das sugestões ou insira a URL de sua imagem de preferência:</p>
+<input type="text" id="bgUrlInput" placeholder="https://exemplo.com/imagem.jpg" class="w-full bg-bakery-espresso border border-amber-900/60 rounded p-2.5 text-xs text-white mb-4 focus:outline-none focus:border-amber-500">
+<div class="space-y-2 mb-5">
+<button onclick="setBg('https://images.unsplash.com/photo-1517256064527-09c73fc73e38?q=80&w=2000&auto=format&fit=crop')" class="w-full text-left text-xs bg-amber-950/40 hover:bg-amber-900/50 p-2.5 rounded border border-amber-900/30 flex items-center justify-between">
+<span>☕ Cafés, Sucos & Chocolates (Padrão)</span>
+<span class="text-amber-400">✓</span>
+</button>
+<button onclick="setBg('https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=2000&auto=format&fit=crop')" class="w-full text-left text-xs bg-amber-950/40 hover:bg-amber-900/50 p-2.5 rounded border border-amber-900/30">
+☕ Cappuccino & Latte Art
+</button>
+<button onclick="setBg('https://images.unsplash.com/photo-1621263764928-df1444c5e859?q=80&w=2000&auto=format&fit=crop')" class="w-full text-left text-xs bg-amber-950/40 hover:bg-amber-900/50 p-2.5 rounded border border-amber-900/30">
+🍹 Sucos Naturais & Milkshakes
+</button>
+</div>
+<div class="flex justify-end space-x-2">
+<button onclick="applyCustomBg()" class="px-4 py-2 bg-amber-700 hover:bg-amber-600 rounded text-xs font-semibold text-white">Aplicar</button>
+<button onclick="toggleCustomizer()" class="px-4 py-2 bg-neutral-800 hover:bg-neutral-700 rounded text-xs text-neutral-300">Fechar</button>
+</div>
+</div>
+</div>
+<!-- INTERACTIVE CARDÁPIO MODAL (Matching image_ab3f6e.png & image_abac67.jpg) -->
+<div id="cardapioModal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 opacity-0 pointer-events-none transition-all duration-300">
+<!-- Modal Container in Warm Cream Parchment (#F5ECE1) -->
+<div class="relative w-full max-w-5xl bg-bakery-cream text-bakery-dark rounded-2xl p-6 sm:p-10 shadow-2xl max-h-[92vh] overflow-y-auto border border-amber-200/60">
+<!-- Close Button (X) -->
+<button onclick="closeMenuModal()" class="absolute top-5 right-5 text-bakery-espresso/60 hover:text-bakery-dark text-3xl font-light w-10 h-10 flex items-center justify-center rounded-full hover:bg-black/5 transition-all cursor-pointer" title="Fechar (Esc)">
+&times;
+</button>
+<!-- MODAL HEADER -->
+<div class="text-center mb-8">
+<!-- Golden Wheat Emblem + Brand Header -->
+<div class="inline-flex items-center justify-center space-x-2 mb-3">
+<svg class="w-6 h-6 text-amber-700 fill-current" viewBox="0 0 24 24">
+<path d="M12,2C11.5,4 10,6 8,7C10,8 11.5,10 12,12C12.5,10 14,8 16,7C14,6 12.5,4 12,2M6,9C5.5,11 4,13 2,14C4,15 5.5,17 6,19C6.5,17 8,15 10,14C8,13 6.5,11 6,9M18,9C17.5,11 16,13 14,14C16,15 17.5,17 18,19C18.5,17 20,15 22,14C20,13 18.5,11 18,9Z"/>
+</svg>
+<span class="font-serif-title font-bold text-sm sm:text-base tracking-[0.2em] uppercase text-[#4A3222]">PÃO DOURADO</span>
+</div>
+<!-- Main Menu Title -->
+<h2 class="font-serif-title text-3xl sm:text-4xl md:text-[2.6rem] font-bold text-[#2C180C] leading-tight mb-2">
+Cardápio de Bebidas Artesanais
+</h2>
+<!-- Subtitle -->
+<p class="font-sans-body text-xs sm:text-sm text-bakery-subtext max-w-xl mx-auto font-normal">
+Cafés especiais, chocolates cremosos e bebidas refrescantes preparados na hora
+</p>
+<!-- FILTER CATEGORY PILLS -->
+<div class="flex flex-wrap justify-center gap-2 sm:gap-3 mt-6">
+<button onclick="filterCategory('todos', this)" class="tab-pill active-tab px-5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-bakery-espresso text-white shadow-sm cursor-pointer">
+Todos
+</button>
+<button onclick="filterCategory('cafes', this)" class="tab-pill px-5 py-2 rounded-full text-xs sm:text-sm font-medium bg-bakery-tab-inactive hover:bg-[#DFCDBB] text-[#4A3222] cursor-pointer">
+Cafés & Chocolates
+</button>
+<button onclick="filterCategory('gelados', this)" class="tab-pill px-5 py-2 rounded-full text-xs sm:text-sm font-medium bg-bakery-tab-inactive hover:bg-[#DFCDBB] text-[#4A3222] cursor-pointer">
+Cafés Gelados
+</button>
+<button onclick="filterCategory('sucos', this)" class="tab-pill px-5 py-2 rounded-full text-xs sm:text-sm font-medium bg-bakery-tab-inactive hover:bg-[#DFCDBB] text-[#4A3222] cursor-pointer">
+Sucos & Refrescantes
+</button>
+</div>
+</div>
+<!-- MENU CARDS GRID (All 16 Items from image_abac67.jpg) -->
+<div id="menuGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 mb-8">
+<!-- 1. Cappuccino Clássico -->
+<div class="menu-item cafes card-anim bg-white rounded-2xl p-5 shadow-[0_2px_12px_rgba(0,0,0,0.03)] border border-[#E6D8C9]/70 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-baseline mb-1.5">
+<h3 class="font-serif-title font-bold text-base sm:text-lg text-[#2C180C]">Cappuccino Clássico</h3>
+<span class="font-sans-body font-bold text-sm sm:text-base text-bakery-terracotta ml-3 shrink-0">R$ 7,50</span>
+</div>
+<p class="font-sans-body text-xs sm:text-sm text-bakery-subtext leading-relaxed">
+Espresso, leite vaporizado e crema.
+</p>
+</div>
+</div>
+<!-- 2. Suco de Laranja Natural -->
+<div class="menu-item sucos card-anim bg-white rounded-2xl p-5 shadow-[0_2px_12px_rgba(0,0,0,0.03)] border border-[#E6D8C9]/70 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-baseline mb-1.5">
+<h3 class="font-serif-title font-bold text-base sm:text-lg text-[#2C180C]">Suco de Laranja Natural</h3>
+<span class="font-sans-body font-bold text-sm sm:text-base text-bakery-terracotta ml-3 shrink-0">R$ 8,00</span>
+</div>
+<p class="font-sans-body text-xs sm:text-sm text-bakery-subtext leading-relaxed">
+Frescor de laranjas selecionadas.
+</p>
+</div>
+</div>
+<!-- 3. Latte Art -->
+<div class="menu-item cafes card-anim bg-white rounded-2xl p-5 shadow-[0_2px_12px_rgba(0,0,0,0.03)] border border-[#E6D8C9]/70 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-baseline mb-1.5">
+<h3 class="font-serif-title font-bold text-base sm:text-lg text-[#2C180C]">Latte Art</h3>
+<span class="font-sans-body font-bold text-sm sm:text-base text-bakery-terracotta ml-3 shrink-0">R$ 8,00</span>
+</div>
+<p class="font-sans-body text-xs sm:text-sm text-bakery-subtext leading-relaxed">
+Crema suave e desenhos artísticos.
+</p>
+</div>
+</div>
+<!-- 4. Suco de Morango com Limão -->
+<div class="menu-item sucos card-anim bg-white rounded-2xl p-5 shadow-[0_2px_12px_rgba(0,0,0,0.03)] border border-[#E6D8C9]/70 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-baseline mb-1.5">
+<h3 class="font-serif-title font-bold text-base sm:text-lg text-[#2C180C]">Suco de Morango com Limão</h3>
+<span class="font-sans-body font-bold text-sm sm:text-base text-bakery-terracotta ml-3 shrink-0">R$ 9,00</span>
+</div>
+<p class="font-sans-body text-xs sm:text-sm text-bakery-subtext leading-relaxed">
+Equilíbrio doce e cítrico.
+</p>
+</div>
+</div>
+<!-- 5. Iced Latte -->
+<div class="menu-item gelados card-anim bg-white rounded-2xl p-5 shadow-[0_2px_12px_rgba(0,0,0,0.03)] border border-[#E6D8C9]/70 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-baseline mb-1.5">
+<h3 class="font-serif-title font-bold text-base sm:text-lg text-[#2C180C]">Iced Latte</h3>
+<span class="font-sans-body font-bold text-sm sm:text-base text-bakery-terracotta ml-3 shrink-0">R$ 8,50</span>
+</div>
+<p class="font-sans-body text-xs sm:text-sm text-bakery-subtext leading-relaxed">
+Café gelado com leite e gelo.
+</p>
+</div>
+</div>
+<!-- 6. Mojito Sem Álcool -->
+<div class="menu-item sucos card-anim bg-white rounded-2xl p-5 shadow-[0_2px_12px_rgba(0,0,0,0.03)] border border-[#E6D8C9]/70 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-baseline mb-1.5">
+<h3 class="font-serif-title font-bold text-base sm:text-lg text-[#2C180C]">Mojito Sem Álcool</h3>
+<span class="font-sans-body font-bold text-sm sm:text-base text-bakery-terracotta ml-3 shrink-0">R$ 9,50</span>
+</div>
+<p class="font-sans-body text-xs sm:text-sm text-bakery-subtext leading-relaxed">
+Limão, hortelã e água com gás.
+</p>
+</div>
+</div>
+<!-- 7. Cold Brew -->
+<div class="menu-item gelados card-anim bg-white rounded-2xl p-5 shadow-[0_2px_12px_rgba(0,0,0,0.03)] border border-[#E6D8C9]/70 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-baseline mb-1.5">
+<h3 class="font-serif-title font-bold text-base sm:text-lg text-[#2C180C]">Cold Brew</h3>
+<span class="font-sans-body font-bold text-sm sm:text-base text-bakery-terracotta ml-3 shrink-0">R$ 9,00</span>
+</div>
+<p class="font-sans-body text-xs sm:text-sm text-bakery-subtext leading-relaxed">
+Café extraído a frio, suave e doce.
+</p>
+</div>
+</div>
+<!-- 8. Smoothie de Frutas Vermelhas -->
+<div class="menu-item sucos card-anim bg-white rounded-2xl p-5 shadow-[0_2px_12px_rgba(0,0,0,0.03)] border border-[#E6D8C9]/70 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-baseline mb-1.5">
+<h3 class="font-serif-title font-bold text-base sm:text-lg text-[#2C180C]">Smoothie de Frutas Vermelhas</h3>
+<span class="font-sans-body font-bold text-sm sm:text-base text-bakery-terracotta ml-3 shrink-0">R$ 10,00</span>
+</div>
+<p class="font-sans-body text-xs sm:text-sm text-bakery-subtext leading-relaxed">
+Mix cremoso e refrescante.
+</p>
+</div>
+</div>
+<!-- 9. Chocolate Quente Cremoso -->
+<div class="menu-item cafes card-anim bg-white rounded-2xl p-5 shadow-[0_2px_12px_rgba(0,0,0,0.03)] border border-[#E6D8C9]/70 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-baseline mb-1.5">
+<h3 class="font-serif-title font-bold text-base sm:text-lg text-[#2C180C]">Chocolate Quente Cremoso</h3>
+<span class="font-sans-body font-bold text-sm sm:text-base text-bakery-terracotta ml-3 shrink-0">R$ 7,50</span>
+</div>
+<p class="font-sans-body text-xs sm:text-sm text-bakery-subtext leading-relaxed">
+Cacau especial e creme de leite.
+</p>
+</div>
+</div>
+<!-- 10. Pink Lemonade -->
+<div class="menu-item sucos card-anim bg-white rounded-2xl p-5 shadow-[0_2px_12px_rgba(0,0,0,0.03)] border border-[#E6D8C9]/70 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-baseline mb-1.5">
+<h3 class="font-serif-title font-bold text-base sm:text-lg text-[#2C180C]">Pink Lemonade</h3>
+<span class="font-sans-body font-bold text-sm sm:text-base text-bakery-terracotta ml-3 shrink-0">R$ 8,50</span>
+</div>
+<p class="font-sans-body text-xs sm:text-sm text-bakery-subtext leading-relaxed">
+Limonada com toque de frutas.
+</p>
+</div>
+</div>
+<!-- 11. Chocolate com Chantilly -->
+<div class="menu-item cafes card-anim bg-white rounded-2xl p-5 shadow-[0_2px_12px_rgba(0,0,0,0.03)] border border-[#E6D8C9]/70 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-baseline mb-1.5">
+<h3 class="font-serif-title font-bold text-base sm:text-lg text-[#2C180C]">Chocolate com Chantilly</h3>
+<span class="font-sans-body font-bold text-sm sm:text-base text-bakery-terracotta ml-3 shrink-0">R$ 9,00</span>
+</div>
+<p class="font-sans-body text-xs sm:text-sm text-bakery-subtext leading-relaxed">
+Cobertura de cacau e cacau em pó.
+</p>
+</div>
+</div>
+<!-- 12. Chá Gelado Artesanal -->
+<div class="menu-item sucos card-anim bg-white rounded-2xl p-5 shadow-[0_2px_12px_rgba(0,0,0,0.03)] border border-[#E6D8C9]/70 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-baseline mb-1.5">
+<h3 class="font-serif-title font-bold text-base sm:text-lg text-[#2C180C]">Chá Gelado Artesanal</h3>
+<span class="font-sans-body font-bold text-sm sm:text-base text-bakery-terracotta ml-3 shrink-0">R$ 7,00</span>
+</div>
+<p class="font-sans-body text-xs sm:text-sm text-bakery-subtext leading-relaxed">
+Infusão de ervas e especiarias.
+</p>
+</div>
+</div>
+<!-- 13. Mocaccino -->
+<div class="menu-item cafes card-anim bg-white rounded-2xl p-5 shadow-[0_2px_12px_rgba(0,0,0,0.03)] border border-[#E6D8C9]/70 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-baseline mb-1.5">
+<h3 class="font-serif-title font-bold text-base sm:text-lg text-[#2C180C]">Mocaccino</h3>
+<span class="font-sans-body font-bold text-sm sm:text-base text-bakery-terracotta ml-3 shrink-0">R$ 9,50</span>
+</div>
+<p class="font-sans-body text-xs sm:text-sm text-bakery-subtext leading-relaxed">
+Espresso, chocolate e leite.
+</p>
+</div>
+</div>
+<!-- 14. Água Mineral Com Gás -->
+<div class="menu-item sucos card-anim bg-white rounded-2xl p-5 shadow-[0_2px_12px_rgba(0,0,0,0.03)] border border-[#E6D8C9]/70 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-baseline mb-1.5">
+<h3 class="font-serif-title font-bold text-base sm:text-lg text-[#2C180C]">Água Mineral Com Gás</h3>
+<span class="font-sans-body font-bold text-sm sm:text-base text-bakery-terracotta ml-3 shrink-0">R$ 4,50</span>
+</div>
+<p class="font-sans-body text-xs sm:text-sm text-bakery-subtext leading-relaxed">
+Toque de frescor com limão.
+</p>
+</div>
+</div>
+<!-- 15. Café Coado Individual -->
+<div class="menu-item cafes card-anim bg-white rounded-2xl p-5 shadow-[0_2px_12px_rgba(0,0,0,0.03)] border border-[#E6D8C9]/70 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-baseline mb-1.5">
+<h3 class="font-serif-title font-bold text-base sm:text-lg text-[#2C180C]">Café Coado Individual</h3>
+<span class="font-sans-body font-bold text-sm sm:text-base text-bakery-terracotta ml-3 shrink-0">R$ 5,00</span>
+</div>
+<p class="font-sans-body text-xs sm:text-sm text-bakery-subtext leading-relaxed">
+Filtrado na hora, sabor autêntico.
+</p>
+</div>
+</div>
+<!-- 16. Refrigerante em Lata -->
+<div class="menu-item sucos card-anim bg-white rounded-2xl p-5 shadow-[0_2px_12px_rgba(0,0,0,0.03)] border border-[#E6D8C9]/70 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-baseline mb-1.5">
+<h3 class="font-serif-title font-bold text-base sm:text-lg text-[#2C180C]">Refrigerante em Lata</h3>
+<span class="font-sans-body font-bold text-sm sm:text-base text-bakery-terracotta ml-3 shrink-0">R$ 5,50</span>
+</div>
+<p class="font-sans-body text-xs sm:text-sm text-bakery-subtext leading-relaxed">
+Opções variadas de marcas.
+</p>
+</div>
+</div>
+</div>
+<!-- FOOTER BANNER ("COMBOS & ENCOMENDAS") -->
+<div class="bg-bakery-espresso text-white rounded-xl p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-lg">
+<div class="text-center sm:text-left">
+<span class="block text-xs font-bold uppercase text-amber-400 tracking-widest mb-1">COMBOS & ENCOMENDAS</span>
+<p class="text-xs sm:text-sm text-bakery-cream/80 font-light">Acompanhe seus doces e salgados com nossas bebidas artesanais</p>
+</div>
+<button onclick="sendWhatsAppOrder()" class="w-full sm:w-auto bg-bakery-accent hover:bg-amber-600 text-white font-sans-clean text-xs font-bold tracking-wider uppercase px-6 py-3.5 rounded-lg transition-colors shadow-md flex items-center justify-center space-x-2 shrink-0 cursor-pointer">
+<span>📱 PEDIR PELO WHATSAPP</span>
+</button>
+</div>
+<!-- TOAST FEEDBACK MESSAGE -->
+<div id="toastMessage" class="hidden mt-3 text-center text-xs font-semibold text-amber-900 bg-amber-100/90 p-2.5 rounded-lg">
+✓ Pedido copiado com sucesso! Abra o WhatsApp para enviar.
+</div>
+</div>
+</div>
+<!-- JAVASCRIPT LOGIC -->
+<script>
+// Modal Control Functions
+function openMenuModal() {
+const modal = document.getElementById('cardapioModal');
+modal.classList.remove('opacity-0', 'pointer-events-none');
+document.body.style.overflow = 'hidden';
+}
+function closeMenuModal() {
+const modal = document.getElementById('cardapioModal');
+modal.classList.add('opacity-0', 'pointer-events-none');
+document.body.style.overflow = 'auto';
+}
+// Customizer Controls
+function toggleCustomizer() {
+const modal = document.getElementById('customizerModal');
+if (modal.classList.contains('opacity-0')) {
+modal.classList.remove('opacity-0', 'pointer-events-none');
+} else {
+modal.classList.add('opacity-0', 'pointer-events-none');
+}
+}
+function setBg(url) {
+const hero = document.getElementById('heroSection');
+hero.style.backgroundImage = `linear-gradient(108deg, rgba(30, 16, 8, 0.86) 0%, rgba(42, 22, 10, 0.65) 42%, rgba(20, 10, 5, 0.30) 78%, rgba(0, 0, 0, 0.12) 100%), url('${url}')`;
+toggleCustomizer();
+}
+function applyCustomBg() {
+const input = document.getElementById('bgUrlInput').value.trim();
+if (input) {
+setBg(input);
+}
+}
+// Category Filter Logic
+function filterCategory(category, clickedBtn) {
+const items = document.querySelectorAll('.menu-item');
+const tabs = document.querySelectorAll('.tab-pill');
+// Update Tab Styles
+tabs.forEach(tab => {
+tab.classList.remove('bg-bakery-espresso', 'text-white', 'shadow-sm');
+tab.classList.add('bg-bakery-tab-inactive', 'text-[#4A3222]', 'hover:bg-[#DFCDBB]');
+});
+clickedBtn.classList.remove('bg-bakery-tab-inactive', 'text-[#4A3222]', 'hover:bg-[#DFCDBB]');
+clickedBtn.classList.add('bg-bakery-espresso', 'text-white', 'shadow-sm');
+// Filter Items with Animation
+items.forEach(item => {
+if (category === 'todos' || item.classList.contains(category)) {
+item.style.display = 'flex';
+setTimeout(() => {
+item.style.opacity = '1';
+item.style.transform = 'scale(1)';
+}, 50);
+} else {
+item.style.opacity = '0';
+item.style.transform = 'scale(0.96)';
+setTimeout(() => {
+item.style.display = 'none';
+}, 200);
+}
+});
+}
+// Simulated WhatsApp Order Action
+function sendWhatsAppOrder() {
+const text = "Olá! Gostaria de consultar e fazer um pedido do cardápio de Bebidas Artesanais da Padaria Pão Dourado.";
+// Clipboard fallback for frame compatibility
+const dummy = document.createElement("textarea");
+document.body.appendChild(dummy);
+dummy.value = text;
+dummy.select();
+document.execCommand("copy");
+document.body.removeChild(dummy);
+const toast = document.getElementById('toastMessage');
+toast.classList.remove('hidden');
+setTimeout(() => {
+toast.classList.add('hidden');
+}, 4000);
+}
+// Close Modal on Escape key
+document.addEventListener('keydown', function(e) {
+if (e.key === 'Escape') {
+closeMenuModal();
+const custModal = document.getElementById('customizerModal');
+if (!custModal.classList.contains('opacity-0')) {
+custModal.classList.add('opacity-0', 'pointer-events-none');
+}
+}
+});
+</script>
+</body>
+</html>

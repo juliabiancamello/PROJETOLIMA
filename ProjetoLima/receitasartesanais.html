@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Receitas Artesanais | Padaria Pão Dourado</title>
+
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="receitasartesenais.css">
+</head>
+<body>
+
+
+  <main class="receitas-section">
+    <div class="receitas-container">
+      
+      <h1 class="page-title">Receitas Artesanais</h1>
+
+      <div class="receitas-layout">
+        
+
+        <div class="receitas-grid">
+          
+
+          <article class="receita-card" data-categoria="tortas">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRbpighB1KhG3KYzZrD2qntYs_AMkfXbRuUpa0Nm5H1Ol5uNWWOJZZP1bc&s=10" alt="Cheesecake de Morango">
+            <div class="card-info">
+              <h2>Cheesecake de<br>Morango</h2>
+              <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
+            </div>
+          </article>
+
+  
+          <article class="receita-card" data-categoria="biscoitos">
+            <img src="https://i.panelinha.com.br/i1/bk-3044-blog-ayu2251.webp" alt="Cookies de chocolate">
+            <div class="card-info">
+              <h2>Cookies de<br>chocolate</h2>
+              <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
+            </div>
+          </article>
+
+  
+          <article class="receita-card" data-categoria="doces">
+            <img src="https://s2-receitas.glbimg.com/TFPYfHbArvqFFlmFjXxGT6_vOX4=/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_e84042ef78cb4708aeebdf1c68c6cbd6/internal_photos/bs/2020/L/H/jjmAnGRwaBbsazNAWzuA/shutterstock-1441921829.jpg" alt="Carolina de Doce de Leite">
+            <div class="card-info">
+              <h2>Carolina de Doce<br>de Leite</h2>
+              <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
+            </div>
+          </article>
+
+      
+          <article class="receita-card" data-categoria="bolos">
+            <img src="https://www.oetker.com.br/assets/recipes/assets/11ed1b54a18b427ea8e7f7d141f0a34d/1272x764/bolo_cenoura_horizontal.webp" alt="Bolo de cenoura com Chocolate">
+            <div class="card-info">
+              <h2>Bolo de cenoura com<br>Chocolate</h2>
+              <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
+            </div>
+          </article>
+
+      
+          <article class="receita-card" data-categoria="paes">
+            <img src="https://i.ytimg.com/vi/2GfuP-UIXig/maxresdefault.jpg" alt="Sonho de Creme">
+            <div class="card-info">
+              <h2>Sonho de Creme</h2>
+              <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
+            </div>
+          </article>
+
+
+          <article class="receita-card" data-categoria="tortas">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQx6TRJO7E0NvIDKwgOchoSl173rg9fFF-zYuITiWMofvM-zTG7czqdx4vn&s=10" alt="Tortinha de Morango">
+            <div class="card-info">
+              <h2>Tortinha de<br>Morango</h2>
+              <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
+            </div>
+          </article>
+
+        </div>
+
+   
+        <aside class="categorias-sidebar">
+          <h3>Categorias</h3>
+
+          <button class="cat-btn" data-filter="bolos">
+            <span class="cat-emoji">🍰</span>
+            <span>Bolos</span>
+          </button>
+
+          <button class="cat-btn" data-filter="biscoitos">
+            <span class="cat-emoji">🍪</span>
+            <span>Biscoitos</span>
+          </button>
+
+          <button class="cat-btn" data-filter="doces">
+            <span class="cat-emoji">🧁</span>
+            <span>Doces Finos</span>
+          </button>
+
+          <button class="cat-btn" data-filter="tortas">
+            <span class="cat-emoji">🥧</span>
+            <span>Tortas</span>
+          </button>
+
+          <button class="cat-btn" data-filter="paes">
+            <span class="cat-emoji">🥖</span>
+            <span>Pães</span>
+          </button>
+
+          <button class="cat-btn-all active" data-filter="todos">
+            Ver Tudo
+          </button>
+        </aside>
+
+      </div>
+    </div>
+  </main>
+
+
+  <script>
+    const botoes = document.querySelectorAll('.categorias-sidebar button');
+    const cards = document.querySelectorAll('.receita-card');
+
+    botoes.forEach(botao => {
+      botao.addEventListener('click', () => {
+        botoes.forEach(b => b.classList.remove('active'));
+        botao.classList.add('active');
+
+        const filtro = botao.getAttribute('data-filter');
+
+        cards.forEach(card => {
+          if (filtro === 'todos' || card.getAttribute('data-categoria') === filtro) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>

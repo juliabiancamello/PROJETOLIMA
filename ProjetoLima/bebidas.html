@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Encomendas — Padaria Pão Dourado</title>
+  <link rel="stylesheet" href="auxilio1.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Serif+Display&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="bebidas.css">
+</head>
+<body>
+  
+  <div class="utility-bar">
+    <div class="delivery-pill">
+      <button class="delivery-mode-btn active" onclick="setDeliveryMode(this)">🛵 Delivery/entrega</button>
+      <button class="delivery-mode-btn" onclick="setDeliveryMode(this)">📍 Retirada na loja</button>
+      <span class="cep-divider"></span>
+      <span class="cep-text">18200-001</span>
+    </div>
+
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="Buscar delícias..." onkeyup="filterCards()">
+    </div>
+
+    <button class="btn-meu-pedido" onclick="openWhatsAppCart()">
+      🛍️ Meu Pedido (<span id="cartCount">0</span>)
+    </button>
+  </div>
+
+
+  <div class="category-strip">
+    <button class="cat-pill-btn active" onclick="selectCategory(this, 'Ofertas & Destaques')">Ofertas &amp; Destaques</button>
+    <button class="cat-pill-btn" onclick="selectCategory(this, 'Combos & Kits Festas')">Combos &amp; Kits Festas</button>
+    <button class="cat-pill-btn" onclick="selectCategory(this, 'Salgados & Pães')">Salgados &amp; Pães</button>
+    <button class="cat-pill-btn" onclick="selectCategory(this, 'Doces & Bolos')">Doces &amp; Bolos</button>
+    <button class="cat-pill-btn" onclick="selectCategory(this, 'Bebidas & Complementos')">Bebidas &amp; Complementos</button>
+  </div>
+
+ 
+  <main class="main-catalog-container">
+   
+    <section class="promo-banner-box">
+      <div class="promo-banner-left">
+        <h1>Sua reunião com o melhor<br>artesanal</h1>
+        <p>Oferecemos soluções completas em coffee breaks, reuniões e eventos para empresas de todos os portes com pontualidade garantida.</p>
+      </div>
+
+      <a href="https://wa.me/5515999999999?text=Olá!%20Gostaria%20de%20um%20orçamento%20customizado%20para%20encomenda." target="_blank" class="whatsapp-quote-box">
+        <div class="whatsapp-icon-circle">!</div>
+        <span>Precisa de orçamento customizado?<br><strong>Nos contate pelo WhatsApp</strong></span>
+      </a>
+    </section>
+
+   
+    <div class="section-list-header">
+      <h2 id="sectionHeading">Ofertas &amp; Destaques</h2>
+      <small id="itemsCountLabel">Exibindo 2 itens disponíveis para encomenda</small>
+    </div>
+
+    <section class="cards-grid" id="cardsGrid">
+  
+      <article class="order-card" data-name="Garrafa Térmica de Café Especial(1 Litro)">
+        <div class="order-card-image-box">
+          <span class="image-top-badge">Garrafa Térmica de Café Especial</span>
+          <img src="https://cdn.awsli.com.br/2500x2500/0/239/produto/400842753/6732ec6899894011adcbef85bd26e714-3ds86ealad.png" alt="Garrafa Térmica de Café Especial(1 Litro)">
+        </div>
+        <div class="order-card-body">
+          <div>
+            <div class="card-meta-row">
+              <span class="card-category-label">Bebidas</span>
+              <div class="card-yield-group">
+                <span class="yield-pill">🕒 8 xícaras</span>
+                <span class="rating-tag"><span>★</span> 4.5</span>
+              </div>
+            </div>
+            <h3 class="order-card-title">Garrafa Térmica de Café Especial(1 Litro)</h3>
+            <p class="order-card-desc">Café 100% Arábica de torra média, preparado na hora. Garrafa térmica emprestada retorna no dia seguinte.</p>
+          </div>
+
+          <div class="order-card-footer">
+            <span class="card-price">R$ 35.90</span>
+            <div class="card-actions-stack">
+              <button class="btn-add-item" onclick="addCardToCart(this)">+ Adicionar</button>
+              <div class="qty-stepper">
+                <button class="qty-btn plus" onclick="changeQty(this, 1)">+</button>
+                <span class="qty-val">1</span>
+                <button class="qty-btn minus" onclick="changeQty(this, -1)">-</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    
+      <article class="order-card" data-name="Suco Natural de Laranja Integral(2 Litros)">
+        <div class="order-card-image-box">
+          <span class="image-top-badge">Suco Natural de Laranja Integral</span>
+          <img src="https://http2.mlstatic.com/D_NQ_NP_872526-MLA117095241868_102026-O.webp" alt="Suco Natural de Laranja Integral(2 Litros)">
+        </div>
+        <div class="order-card-body">
+          <div>
+            <div class="card-meta-row">
+              <span class="card-category-label">Bebidas</span>
+              <div class="card-yield-group">
+                <span class="yield-pill">🕒 8 copos</span>
+                <span class="rating-tag"><span>★</span> 4.9</span>
+              </div>
+            </div>
+            <h3 class="order-card-title">Suco Natural de Laranja Integral(2 Litros)</h3>
+            <p class="order-card-desc">Espremido na hora sem adição de água ou açúcar. Pura vitamina C.</p>
+          </div>
+
+          <div class="order-card-footer">
+            <span class="card-price">R$ 27,99</span>
+            <div class="card-actions-stack">
+              <button class="btn-add-item" onclick="addCardToCart(this)">+ Adicionar</button>
+              <div class="qty-stepper">
+                <button class="qty-btn plus" onclick="changeQty(this, 1)">+</button>
+                <span class="qty-val">1</span>
+                <button class="qty-btn minus" onclick="changeQty(this, -1)">-</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    let cartTotal = 0;
+
+    function setDeliveryMode(btn) {
+      document.querySelectorAll('.delivery-mode-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function selectCategory(btn, title) {
+      document.querySelectorAll('.cat-pill-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('sectionHeading').textContent = title;
+    }
+
+    function changeQty(btn, delta) {
+      const span = btn.parentElement.querySelector('.qty-val');
+      let current = parseInt(span.textContent, 10);
+      current = Math.max(1, current + delta);
+      span.textContent = current;
+    }
+
+    function addCardToCart(btn) {
+      const qty = parseInt(btn.parentElement.querySelector('.qty-val').textContent, 10);
+      cartTotal += qty;
+      document.getElementById('cartCount').textContent = cartTotal;
+      btn.textContent = '✓ Adicionado';
+      setTimeout(() => {
+        btn.textContent = '⊕ Adicionar';
+      }, 1000);
+    }
+
+    function filterCards() {
+      const term = document.getElementById('searchInput').value.toLowerCase();
+      const cards = document.querySelectorAll('.order-card');
+      let visible = 0;
+      cards.forEach(card => {
+        const name = card.getAttribute('data-name').toLowerCase();
+        if (name.includes(term)) {
+          card.style.display = 'flex';
+          visible++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+      document.getElementById('itemsCountLabel').textContent = `Exibindo ${visible} ${visible === 1 ? 'item disponível' : 'itens disponíveis'} para encomenda`;
+    }
+
+    function openWhatsAppCart() {
+      window.open('https://wa.me/5515999999999?text=Olá!%20Gostaria%20de%20finalizar%20minha%20encomenda.', '_blank');
+    }
+  </script>
+
+</body>
+</html>

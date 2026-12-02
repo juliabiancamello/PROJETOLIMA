@@ -1,0 +1,317 @@
+:root {
+  --bg-pagina: #D9C3B4;
+  --bg-navbar: #FAF7F2;
+  --card-marrom: #A48877;
+  --sidebar-marrom: #A68B7B;
+  --btn-pill: #DFCFC3;
+  --marrom-escuro: #3E2A1E;
+  --dourado: #8C6D3F;
+  --estrela: #E6A832;
+  --fonte-titulo: 'Playfair Display', Georgia, serif;
+  --fonte-corpo: 'Cormorant Garamond', Georgia, serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-pagina);
+  color: var(--marrom-escuro);
+  font-family: var(--fonte-corpo);
+  min-height: 100vh;
+}
+
+/* ================= CABEÇALHO ================= */
+.navbar {
+  background-color: var(--bg-navbar);
+  height: 75px;
+  position: relative;
+  z-index: 10;
+  box-shadow: 0 2px 10px rgba(62, 42, 30, 0.06);
+}
+
+.nav-container {
+  max-width: 1280px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo-card {
+  background: #FFFFFF;
+  padding: 12px 28px 16px;
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 6px 18px rgba(62, 42, 30, 0.14);
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateY(10px);
+  transition: transform 0.3s ease;
+}
+
+.logo-card:hover {
+  transform: translateY(13px);
+}
+
+.wheat-logo-icon {
+  width: 48px;
+  height: 24px;
+  margin-bottom: 2px;
+}
+
+.logo-subtitle {
+  font-family: var(--fonte-corpo);
+  font-size: 0.85rem;
+  color: var(--dourado);
+  line-height: 1;
+}
+
+.logo-title {
+  font-family: var(--fonte-titulo);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--dourado);
+  line-height: 1.1;
+}
+
+.nav-divider {
+  width: 1px;
+  height: 36px;
+  background-color: rgba(140, 109, 63, 0.35);
+  margin: 0 15px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--marrom-escuro);
+  font-family: var(--fonte-corpo);
+  font-size: 1.05rem;
+  font-weight: 500;
+  padding-bottom: 4px;
+  position: relative;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--dourado);
+}
+
+.nav-links a.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: var(--dourado);
+}
+
+.nav-decor {
+  width: 110px;
+  height: 65px;
+  pointer-events: none;
+}
+
+/* ================= CONTEÚDO PRINCIPAL ================= */
+.receitas-section {
+  padding: 50px 40px 80px;
+}
+
+.receitas-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.page-title {
+  font-family: var(--fonte-titulo);
+  font-size: 2.6rem;
+  font-weight: 600;
+  text-align: center;
+  color: var(--marrom-escuro);
+  margin-bottom: 45px;
+}
+
+.receitas-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 45px;
+}
+
+/* ================= GRADE DE CARDS (3x2) ================= */
+.receitas-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px 36px;
+}
+
+.receita-card {
+  background-color: var(--card-marrom);
+  border-radius: 10px;
+  padding: 12px 12px 14px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 6px 16px rgba(62, 42, 30, 0.14);
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.receita-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 24px rgba(62, 42, 30, 0.22);
+}
+
+.receita-card img {
+  width: 100%;
+  height: 135px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.card-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 8px;
+  flex: 1;
+}
+
+.card-info h2 {
+  font-family: var(--fonte-corpo);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: #FFFFFF;
+}
+
+.stars {
+  color: var(--estrela);
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+/* ================= SIDEBAR CATEGORIAS ================= */
+.categorias-sidebar {
+  width: 225px;
+  background-color: var(--sidebar-marrom);
+  border-radius: 10px;
+  padding: 20px 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 6px 18px rgba(62, 42, 30, 0.14);
+  flex-shrink: 0;
+  margin-top: 25px;
+}
+
+.categorias-sidebar h3 {
+  font-family: var(--fonte-titulo);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+.cat-btn {
+  background-color: var(--btn-pill);
+  border: none;
+  border-radius: 25px;
+  padding: 7px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--fonte-corpo);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--marrom-escuro);
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.cat-btn:hover,
+.cat-btn.active {
+  background-color: #FFFFFF;
+  transform: translateX(3px);
+}
+
+.cat-emoji {
+  font-size: 1.1rem;
+  background: rgba(255, 255, 255, 0.6);
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cat-btn-all {
+  margin-top: 6px;
+  background-color: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 25px;
+  padding: 8px 16px;
+  font-family: var(--fonte-corpo);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.cat-btn-all:hover,
+.cat-btn-all.active {
+  background-color: #FFFFFF;
+  color: var(--marrom-escuro);
+}
+
+/* ================= RESPONSIVIDADE ================= */
+@media (max-width: 1024px) {
+  .receitas-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 820px) {
+  .nav-links, .nav-decor, .nav-divider {
+    display: none;
+  }
+
+  .receitas-layout {
+    flex-direction: column-reverse;
+  }
+
+  .categorias-sidebar {
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 0;
+  }
+
+  .categorias-sidebar h3 {
+    width: 100%;
+  }
+}
+
+@media (max-width: 540px) {
+  .receitas-grid {
+    grid-template-columns: 1fr;
+  }
+}

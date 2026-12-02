@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Padaria Pão Dourado</title>
+  <link rel="stylesheet" href="aprojeto.css">
+  <link rel="stylesheet" href="meu-pedido.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="nav-container">
+      
+      <a href="#inicio" class="logo-card">
+        <div class="logo-top">
+          <svg class="wheat-logo-icon" viewBox="0 0 64 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 26C18 18 32 10 54 6" stroke="#8C6D3F" stroke-width="1.5" stroke-linecap="round"/>
+            <ellipse cx="22" cy="14" rx="4" ry="2" transform="rotate(-35 22 14)" fill="#A3834E"/>
+            <ellipse cx="30" cy="10" rx="4" ry="2" transform="rotate(-35 30 10)" fill="#A3834E"/>
+            <ellipse cx="38" cy="7" rx="4" ry="2" transform="rotate(-35 38 7)" fill="#A3834E"/>
+            <ellipse cx="26" cy="20" rx="4" ry="2" transform="rotate(15 26 20)" fill="#8C6D3F"/>
+            <ellipse cx="34" cy="16" rx="4" ry="2" transform="rotate(15 34 16)" fill="#8C6D3F"/>
+            <ellipse cx="42" cy="13" rx="4" ry="2" transform="rotate(15 42 13)" fill="#8C6D3F"/>
+          </svg>
+          <span class="logo-subtitle">Padaria</span>
+        </div>
+        <span class="logo-title">Pão Dourado</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Menu principal">
+        <a href="#inicio" class="active">Início</a>
+        <a href="#cardapio">Cardápio</a>
+        <a href="#encomendas">Encomendas</a>
+        <a href="#receitas">Receitas</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#feedback">Feedback</a>
+        <a href="#redes">Redes</a>
+        <a href="#sobre">Sobre</a>
+      </nav>
+
+      <div class="nav-decor" aria-hidden="true">
+        <svg viewBox="0 0 120 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M120 68C95 45 65 28 15 18" stroke="#6B532E" stroke-width="1.8" stroke-linecap="round"/>
+          <ellipse cx="35" cy="18" rx="9" ry="3.5" transform="rotate(12 35 18)" fill="#8C6D3F"/>
+          <ellipse cx="52" cy="22" rx="9" ry="3.5" transform="rotate(15 52 22)" fill="#8C6D3F"/>
+          <ellipse cx="69" cy="27" rx="9" ry="3.5" transform="rotate(18 69 27)" fill="#8C6D3F"/>
+          <ellipse cx="86" cy="34" rx="9" ry="3.5" transform="rotate(22 86 34)" fill="#8C6D3F"/>
+          <ellipse cx="32" cy="28" rx="9" ry="3.5" transform="rotate(-25 32 28)" fill="#6B532E"/>
+          <ellipse cx="48" cy="33" rx="9" ry="3.5" transform="rotate(-22 48 33)" fill="#6B532E"/>
+          <ellipse cx="64" cy="39" rx="9" ry="3.5" transform="rotate(-18 64 39)" fill="#6B532E"/>
+          <ellipse cx="80" cy="46" rx="9" ry="3.5" transform="rotate(-14 80 46)" fill="#6B532E"/>
+        </svg>
+      </div>
+
+    </div>
+  </header>
+
+  <main>
+    <section id="inicio">
+      <iframe src="./2-capa.html"></iframe>
+    </section>
+
+    <section id="paes">
+      <iframe src="./cardapiopaes.html"></iframe>
+    </section>
+
+    <section id="bebidas">
+      <iframe src="./cardapio-bebidas.html"></iframe>
+    </section>
+
+    <section id="doces">
+      <iframe src="./cardapio-doces.html"></iframe>
+    </section>
+
+    <section id="salgados">
+      <iframe src="./cardapio-salgados.html"></iframe>
+    </section>
+
+    <section id="encomendas">
+  <iframe src="./encomendasespeciais.html" scrolling="no"></iframe>
+</section>
+
+    <section id="encomendasfacil">
+      <iframe src="./encomendasfacil.html"></iframe>
+    </section>
+
+    <section id="cardapio">
+      <iframe src="./ofertas&destques.html"></iframe>
+    </section>
+
+    <section id="receitas">
+      <iframe src="./receitasartesanais.html"></iframe>
+    </section>
+
+    <section id="servicos">
+      <iframe src="./servicos.html"></iframe>
+    </section>
+
+    <section id="feedback">
+      <iframe src="./comentarios.html"></iframe>
+    </section>
+
+    <section id="redes">
+      <iframe src="./redes.html"></iframe>
+    </section>
+
+    <section id="sobre">
+      <iframe src="./sobre.html"></iframe>
+    </section>
+  </main>
+
+  <!-- Fundo Escuro e Gaveta Lateral "Meu Pedido" (não ocupa espaço enquanto fechada) -->
+  <div class="overlay" id="overlay" onclick="fecharAba()"></div>
+
+  <aside class="aba-pedido" id="abaPedido">
+    <div class="aba-header">
+      <div class="header-esquerda">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+          <path d="M19 13H28L29 27H18L19 13Z" fill="#F59E0B"/>
+          <path d="M21 13V11C21 9.89543 21.8954 9 23 9C24.1046 9 25 9.89543 25 11V13" stroke="#D97706" stroke-width="1.5"/>
+          <path d="M6 10H20L21 27H5L6 10Z" fill="#3B82F6"/>
+          <path d="M5.5 14H20.5" stroke="#60A5FA" stroke-width="1.2"/>
+          <path d="M10 10V7.5C10 5.84315 11.3431 4.5 13 4.5C14.6569 4.5 16 5.84315 16 7.5V10" stroke="#93C5FD" stroke-width="1.6"/>
+        </svg>
+        <div class="header-titulos">
+          <h2>Meu Pedido</h2>
+          <p>Padaria Pão Dourado Encomendas</p>
+        </div>
+      </div>
+      <button class="btn-fechar" onclick="fecharAba()" title="Fechar">&times;</button>
+    </div>
+
+    <div class="corpo-pedido" id="corpoPedido"></div>
+
+    <div class="aba-footer">
+      <div class="linha-taxa">
+        <span>Taxa de Entrega (Estimada)</span>
+        <span>R$ 7,90</span>
+      </div>
+      <div class="linha-total">
+        <span class="label-total">Total do Pedido:</span>
+        <span class="valor-total" id="valorTotal">R$ 0,00</span>
+      </div>
+      <button class="btn-whatsapp" onclick="enviarWhatsApp()">
+        FINALIZAR PEDIDO VIA WHATSAPP
+      </button>
+    </div>
+  </aside>
+
+  <script>
+    // 1. Ajuste de altura dos iframes
+    function ajustarAltura(iframe) {
+      try {
+        const doc = iframe.contentDocument || iframe.contentWindow.document;
+        if (doc && doc.body) {
+          iframe.style.height = '0px';
+          const altura = Math.max(doc.body.scrollHeight, doc.documentElement.scrollHeight);
+          iframe.style.height = (altura > 50 ? altura : 800) + 'px';
+        }
+      } catch (e) {
+        iframe.style.height = '900px';
+      }
+    }
+
+    document.querySelectorAll('iframe').forEach(function(iframe) {
+      iframe.addEventListener('load', function() {
+        ajustarAltura(this);
+        renderizarCarrinho();
+        setTimeout(() => ajustarAltura(this), 500);
+      });
+    });
+
+    document.querySelectorAll('.nav-links a').forEach(function(link) {
+      link.addEventListener('click', function() {
+        document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+
+    // 2. Lógica da Gaveta Lateral "Meu Pedido"
+    const TAXA_ENTREGA = 7.90;
+    const TELEFONE_PADARIA = "5515999999999";
+    let carrinho = [];
+
+    const aba = document.getElementById('abaPedido');
+    const overlay = document.getElementById('overlay');
+    const corpoEl = document.getElementById('corpoPedido');
+    const totalEl = document.getElementById('valorTotal');
+
+    function abrirAba() {
+      aba.classList.add('aberta');
+      overlay.classList.add('ativo');
+    }
+
+    function fecharAba() {
+      aba.classList.remove('aberta');
+      overlay.classList.remove('ativo');
+    }
+
+    function formatarMoeda(valor) {
+      return `R$ ${valor.toFixed(2).replace('.', ',')}`;
+    }
+
+    function adicionarAoCarrinho(nome, preco, qtd = 1) {
+      const existente = carrinho.find(item => item.nome === nome);
+      if (existente) {
+        existente.qtd += qtd;
+      } else {
+        carrinho.push({ id: Date.now() + Math.random(), nome, preco, qtd });
+      }
+      renderizarCarrinho();
+      abrirAba();
+    }
+
+    function alterarQtd(id, delta) {
+      const item = carrinho.find(p => p.id === id);
+      if (!item) return;
+      item.qtd += delta;
+      if (item.qtd <= 0) carrinho = carrinho.filter(p => p.id !== id);
+      renderizarCarrinho();
+    }
+
+    function renderizarCarrinho() {
+      const totalItens = carrinho.reduce((acc, item) => acc + item.qtd, 0);
+
+      // Atualiza o número no botão amarelo dentro do iframe
+      document.querySelectorAll('iframe').forEach(ifr => {
+        try {
+          const badge = ifr.contentDocument?.getElementById('cartCount');
+          if (badge) badge.textContent = totalItens;
+        } catch (e) {}
+      });
+
+      if (carrinho.length === 0) {
+        corpoEl.innerHTML = `<div class="estado-vazio"><div class="icone-pao">🥖</div><h3>Seu carrinho de encomendas está vazio.</h3><p>Adicione itens do cardápio para montar seu pedido!</p></div>`;
+        totalEl.textContent = "R$ 0,00";
+        return;
+      }
+
+      let subtotal = 0;
+      corpoEl.innerHTML = carrinho.map(item => {
+        const sub = item.preco * item.qtd;
+        subtotal += sub;
+        return `
+          <div class="item-pedido">
+            <div class="item-info"><h4>${item.nome}</h4><span>${formatarMoeda(sub)}</span></div>
+            <div class="controles-qtd">
+              <button onclick="alterarQtd(${item.id}, -1)">−</button>
+              <span>${item.qtd}</span>
+              <button onclick="alterarQtd(${item.id}, 1)">+</button>
+            </div>
+          </div>`;
+      }).join('');
+
+      totalEl.textContent = formatarMoeda(subtotal + TAXA_ENTREGA);
+    }
+
+    function enviarWhatsApp() {
+      if (carrinho.length === 0) return alert("Seu carrinho de encomendas está vazio!");
+      let subtotal = 0;
+      const itensTxt = carrinho.map(item => {
+        const sub = item.preco * item.qtd;
+        subtotal += sub;
+        return `• ${item.qtd}x ${item.nome} - ${formatarMoeda(sub)}`;
+      }).join('\n');
+
+      const msg = `Novo Pedido - Padaria Pão Dourado\n\n${itensTxt}\n\nTaxa de Entrega: ${formatarMoeda(TAXA_ENTREGA)}\nTotal do Pedido: ${formatarMoeda(subtotal + TAXA_ENTREGA)}`;
+      window.open(`https://wa.me/${TELEFONE_PADARIA}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') fecharAba(); });
+    renderizarCarrinho();
+  </script>
+
+</body>
+</html>

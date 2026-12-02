@@ -1,0 +1,148 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  background-color: #65472E;
+}
+
+.secao-paes {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.banner-paes {
+  position: relative;
+  width: 100%;
+  min-height: 440px;
+  /* Degradê lateral castanho à esquerda + degradê inferior para fundir com a faixa da base */
+  background: 
+    linear-gradient(
+      90deg, 
+      #65472E 0%, 
+      #65472E 32%, 
+      rgba(101, 71, 46, 0.85) 48%, 
+      rgba(101, 71, 46, 0.35) 68%, 
+      rgba(101, 71, 46, 0.12) 100%
+    ),
+    linear-gradient(
+      to top,
+      #65472E 0%,
+      rgba(101, 71, 46, 0.4) 15%,
+      rgba(101, 71, 46, 0) 35%
+    ),
+    url('tela1.jpg'); /* Coloque aqui o nome da imagem dos pães */
+  background-size: cover;
+  background-position: right center;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  padding: 56px 9% 40px 9%;
+}
+
+.banner-conteudo {
+  max-width: 480px;
+  z-index: 2;
+}
+
+/* "Pães Artesanais" no topo */
+.subtitulo-topo {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.35rem;
+  font-weight: 400;
+  color: #D4B596;
+  letter-spacing: 0.4px;
+  margin-bottom: 8px;
+}
+
+/* Linha fina abaixo do subtítulo[cite: 10] */
+.linha-curta {
+  width: 68px;
+  height: 1px;
+  background-color: #A68465;
+  margin-bottom: 20px;
+}
+
+/* Título principal em duas cores[cite: 10] */
+.titulo-banner {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 2.9rem;
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 20px;
+  letter-spacing: -0.4px;
+}
+
+.linha-clara {
+  color: #EFE5D8;
+}
+
+.linha-dourada {
+  color: #E3CE9E;
+}
+
+/* Texto descritivo[cite: 10] */
+.descricao-banner {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  line-height: 1.35;
+  color: #C7AD94;
+  font-weight: 400;
+  margin-bottom: 28px;
+}
+
+/* Botão "VER CARDÁPIO ->"[cite: 10] */
+.btn-ver-cardapio {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background-color: #B89D88;
+  color: #FAF6EE;
+  text-decoration: none;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  padding: 12px 30px;
+  border-radius: 5px;
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.btn-ver-cardapio:hover {
+  background-color: #A4866F;
+  transform: translateY(-2px);
+}
+
+/* Faixa castanha sólida na parte inferior[cite: 10] */
+.faixa-base {
+  width: 100%;
+  height: 95px;
+  background-color: #65472E;
+}
+
+/* Responsividade */
+@media (max-width: 850px) {
+  .banner-paes {
+    background: 
+      linear-gradient(rgba(101, 71, 46, 0.85), rgba(101, 71, 46, 0.85)),
+      url('tela1.jpg');
+    background-size: cover;
+    background-position: center;
+    padding: 48px 7%;
+  }
+
+  .titulo-banner {
+    font-size: 2.3rem;
+  }
+
+  .faixa-base {
+    height: 50px;
+  }
+}

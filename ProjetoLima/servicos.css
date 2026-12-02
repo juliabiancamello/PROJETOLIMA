@@ -1,0 +1,273 @@
+:root {
+  --bg-areia: #CFC5B4;
+  --bg-navbar: #FAF7F2;
+  --bg-card: #FAF6F0;
+  --tab-inativa: #CFC5B4;
+  --marrom-escuro: #4A3525;
+  --marrom-texto: #685342;
+  --dourado: #8C6D3F;
+  --fonte-titulo: 'Playfair Display', Georgia, serif;
+  --fonte-corpo: 'Cormorant Garamond', Georgia, serif;
+  --fonte-ui: 'Montserrat', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-areia);
+  color: var(--marrom-escuro);
+  font-family: var(--fonte-corpo);
+  min-height: 100vh;
+}
+
+/* Faixa fina decorativa no topo */
+.top-accent-bar {
+  height: 5px;
+  background-color: #D8C2B5;
+  width: 100%;
+}
+
+/* ================= CABEÇALHO ================= */
+.navbar {
+  background-color: var(--bg-navbar);
+  height: 75px;
+  position: relative;
+  z-index: 10;
+  box-shadow: 0 2px 10px rgba(74, 53, 37, 0.05);
+}
+
+.nav-container {
+  max-width: 1280px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo-card {
+  background: #FFFFFF;
+  padding: 12px 28px 16px;
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 6px 18px rgba(74, 53, 37, 0.14);
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateY(10px);
+  transition: transform 0.3s ease;
+}
+
+.logo-card:hover {
+  transform: translateY(13px);
+}
+
+.wheat-logo-icon {
+  width: 48px;
+  height: 24px;
+  margin-bottom: 2px;
+}
+
+.logo-subtitle {
+  font-family: var(--fonte-corpo);
+  font-size: 0.85rem;
+  color: var(--dourado);
+  line-height: 1;
+}
+
+.logo-title {
+  font-family: var(--fonte-titulo);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--dourado);
+  line-height: 1.1;
+}
+
+.nav-divider {
+  width: 1px;
+  height: 36px;
+  background-color: rgba(140, 109, 63, 0.35);
+  margin: 0 15px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--marrom-escuro);
+  font-family: var(--fonte-corpo);
+  font-size: 1.05rem;
+  font-weight: 500;
+  padding-bottom: 4px;
+  position: relative;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--dourado);
+}
+
+.nav-links a.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: var(--dourado);
+}
+
+.nav-decor {
+  width: 110px;
+  height: 65px;
+  pointer-events: none;
+}
+
+/* ================= SEÇÃO SERVIÇOS ================= */
+.servicos-section {
+  padding: 45px 40px 80px;
+}
+
+.servicos-container {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.page-title {
+  font-family: var(--fonte-titulo);
+  font-size: 3rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--marrom-escuro);
+  margin-bottom: 40px;
+}
+
+/* Caixa com Abas */
+.tabs-wrapper {
+  position: relative;
+  background-color: var(--bg-card);
+  box-shadow: 0 10px 30px rgba(74, 53, 37, 0.08);
+}
+
+/* Estrela decorativa no canto superior esquerdo */
+.star-ornament {
+  position: absolute;
+  top: -15px;
+  left: -15px;
+  width: 30px;
+  height: 30px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* Barra das Abas (Cafeteria / Eventos) */
+.tabs-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.tab-btn {
+  padding: 18px 24px;
+  font-family: var(--fonte-titulo);
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--marrom-escuro);
+  background-color: var(--tab-inativa);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-bottom: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.tab-btn:hover:not(.active) {
+  background-color: #DCD3C4;
+}
+
+.tab-btn.active {
+  background-color: var(--bg-card);
+  border-color: var(--bg-card);
+}
+
+/* Painéis de Conteúdo */
+.tab-panel {
+  display: none;
+  grid-template-columns: 1fr 1.15fr;
+  align-items: center;
+  gap: 50px;
+  padding: 60px 65px 65px 80px;
+  animation: fadeIn 0.35s ease;
+}
+
+.tab-panel.active {
+  display: grid;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.panel-text h2 {
+  font-family: var(--fonte-titulo);
+  font-size: 1.95rem;
+  font-weight: 700;
+  color: var(--marrom-escuro);
+  margin-bottom: 18px;
+}
+
+.panel-text p {
+  font-family: var(--fonte-ui);
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--marrom-texto);
+  max-width: 420px;
+}
+
+.panel-image img {
+  width: 100%;
+  height: 295px;
+  object-fit: cover;
+  display: block;
+  box-shadow: 0 6px 20px rgba(74, 53, 37, 0.12);
+}
+
+/* ================= RESPONSIVIDADE ================= */
+@media (max-width: 920px) {
+  .nav-links, .nav-decor, .nav-divider {
+    display: none;
+  }
+
+  .tab-panel {
+    grid-template-columns: 1fr;
+    padding: 40px 30px;
+    gap: 30px;
+  }
+
+  .panel-text p {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 540px) {
+  .servicos-section {
+    padding: 35px 20px 60px;
+  }
+
+  .tab-btn {
+    font-size: 1.3rem;
+    padding: 14px 10px;
+  }
+
+  .panel-image img {
+    height: 220px;
+  }
+}

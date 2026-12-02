@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Serviços | Padaria Pão Dourado</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@400;500&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./servicos.css">
+</head>
+<body>
+
+
+  <div class="top-accent-bar"></div>
+
+
+
+  <main class="servicos-section">
+    <div class="servicos-container">
+      
+      <h1 id="titulo-principal" class="page-title">Serviços</h1>
+
+  
+      <div class="tabs-wrapper">
+        
+    
+        <svg class="star-ornament" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M16 0L18.5 13.5L32 16L18.5 18.5L16 32L13.5 18.5L0 16L13.5 13.5L16 0Z" fill="#4A3525"/>
+          <path d="M7 7L15 15L25 25M25 7L17 15L7 25" stroke="#4A3525" stroke-width="1.2"/>
+        </svg>
+
+
+        <div class="tabs-header" role="tablist">
+          <button class="tab-btn active" role="tab" aria-selected="true" data-tab="cafeteria" data-heading="Serviços">
+            Cafeteria
+          </button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="eventos" data-heading="Eventos">
+            Eventos
+          </button>
+        </div>
+
+        <div id="tab-cafeteria" class="tab-panel active">
+          <div class="panel-text">
+            <h2>Pão Dourado Café</h2>
+            <p>
+              O padrão, qualidade e excelência de nossas padarias numa operação formatada para sua empresa. Café, salgados, sanduíches, refeições rápidas, sucos, bebidas, doces e bolos.
+            </p>
+          </div>
+          <div class="panel-image">
+            <img src="https://www.estadao.com.br/resizer/v2/CCMHY563L5HK7MOF4FZDYIRRHI.jpeg?quality=80&auth=d4d9694c80d7573c3bb428b37dc79c08535a10f7012870df1020842f928b18cb&width=1200&height=900&smart=true" alt="Vitrine de pães e doces da Pão Dourado Café">
+          </div>
+        </div>
+
+        <div id="tab-eventos" class="tab-panel">
+          <div class="panel-text">
+            <h2>Pão Dourado Café</h2>
+            <p>
+              Soluções personalizadas de catering e buffet para transformar a sua celebração num momento inesquecível. Desde coffee breaks corporativos e reuniões de trabalho a aniversários, festas e mini-weddings, levamos até ao seu evento toda a qualidade, frescura e requinte dos nossos pães artesanais, salgados gourmet e doçaria fina.
+            </p>
+          </div>
+          <div class="panel-image">
+            <img src="https://incentivare.com.br/wp-content/uploads/2024/07/evento-corporativo-foto-de-capa.jpg" alt="Salão decorado para eventos da Padaria Pão Dourado">
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+
+  <script>
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    const tituloPrincipal = document.getElementById('titulo-principal');
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+  
+        tabBtns.forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        tabPanels.forEach(p => p.classList.remove('active'));
+
+   
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        
+     
+        const target = btn.getAttribute('data-tab');
+        document.getElementById(`tab-${target}`).classList.add('active');
+
+  
+        tituloPrincipal.textContent = btn.getAttribute('data-heading');
+      });
+    });
+  </script>
+
+</body>
+</html>

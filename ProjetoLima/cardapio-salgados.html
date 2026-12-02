@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="h-full">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salgados Artesanais | Sabor e Qualidade em Cada Mordida</title>
+<!-- Tailwind CSS CDN -->
+ <link rel="stylesheet" href="cardapio-salgados.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Google Fonts for Editorial Typography -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        'artisan-brown': '#2A1A10',
+        'artisan-dark-wood': '#1C1008',
+        'artisan-cream': '#F5EBE0',
+        'artisan-beige': '#D8C3AE',
+        'artisan-sand': '#E6D3C1',
+        'artisan-taupe': 'rgba(195, 172, 152, 0.55)',
+        'artisan-gold': '#C8963E',
+        'bakery-cream-light': '#FAF4EC', // <-- Adicione esta linha
+      },
+      fontFamily: {
+        'serif-title': ['"Playfair Display"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+        'serif-sub': ['"Cormorant Garamond"', 'serif'],
+        'sans-clean': ['Montserrat', 'Inter', 'sans-serif'],
+      }
+    }
+  }
+}
+</script>
+</head>
+<!-- Troque bg-artisan-brown por bg-bakery-cream-light abaixo -->
+<body class="h-full bg-bakery-cream-light text-white font-sans-clean antialiased selection:bg-artisan-beige selection:text-artisan-brown relative overflow-x-hidden">
+<!-- MAIN HERO SECTION -->
+<!-- Wrapper com fundo creme para conectar naturalmente com a seção de cima -->
+<div class="w-full bg-bakery-cream-light pt-12 pb-16 px-4 sm:px-8 md:px-12">
+
+  <!-- Cartão arredondado da seção de Bebidas -->
+  <section id="heroSection" class="relative w-full max-w-7xl mx-auto min-h-[600px] flex items-center hero-bg overflow-hidden rounded-3xl shadow-xl px-6 sm:px-12 md:px-16 lg:px-20 py-16">
+    
+    <!-- Brilho quente sutil -->
+    
+<!-- Subtle Warm Window Sunlight Glow Simulation -->
+<div class="absolute inset-0 pointer-events-none bg-gradient-to-tr from-transparent via-amber-200/5 to-amber-100/10"></div>
+<!-- HERO CONTENT BLOCK (Left Aligned Hierarchy) -->
+<div class="relative z-20 max-w-lg lg:max-w-xl my-auto pt-10 sm:pt-0">
+<!-- Eyebrow Category Tag -->
+<div class="mb-3 sm:mb-5">
+<span class="eyebrow-underline font-sans-clean font-light text-artisan-beige text-xs sm:text-sm md:text-base tracking-wider uppercase">
+Salgados
+</span>
+</div>
+<!-- Main Editorial Headline -->
+<h1 class="font-serif-title font-bold text-white text-4xl sm:text-5xl md:text-6xl lg:text-[4rem] leading-[1.12] tracking-tight mb-8 drop-shadow-lg">
+Sabor e<br>
+qualidade em<br>
+cada mordida
+</h1>
+<!-- CTA Button -->
+<div>
+<button onclick="openMenuModal()" class="btn-cardapio inline-flex items-center space-x-3 px-6 py-3.5 sm:px-8 sm:py-4 rounded-md text-xs sm:text-sm font-sans-clean font-semibold tracking-[0.14em] text-white uppercase group cursor-pointer shadow-lg">
+<span>VER CARDÁPIO</span>
+<span class="arrow-icon transition-transform duration-300 text-base font-bold">→</span>
+</button>
+</div>
+</div>
+<!-- Floating Quick Information / Controls Panel (Bottom Right) -->
+<div class="hidden md:flex absolute right-12 bottom-12 z-20 items-center space-x-4 bg-artisan-dark-wood/75 backdrop-blur-md border border-amber-900/40 p-4 rounded-lg shadow-2xl text-artisan-cream">
+<div class="w-10 h-10 rounded-full bg-amber-800/40 border border-amber-500/30 flex items-center justify-center text-xl">
+🥐
+</div>
+<div>
+<span class="block font-serif-title font-bold text-sm text-amber-200">Assados na Hora</span>
+<span class="block font-sans-clean text-xs text-artisan-beige/80">Massas folhadas & recheios artesanais</span>
+</div>
+<button onclick="toggleImageCustomizer()" class="ml-2 text-xs bg-white/10 hover:bg-white/20 px-2.5 py-1.5 rounded transition-colors text-amber-100" title="Trocar imagem de fundo">
+⚙️ Fundo
+</button>
+</div>
+</section>
+<!-- BACKGROUND CUSTOMIZER MODAL (Allows user to swap background image URL easily) -->
+<div id="customizerModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300">
+<div class="bg-[#22140B] border border-amber-800/50 p-6 rounded-xl max-w-md w-full text-artisan-cream shadow-2xl">
+<h3 class="font-serif-title text-xl font-bold text-white mb-2">Personalizar Imagem de Fundo</h3>
+<p class="text-xs text-artisan-beige mb-4">Insira o link de uma imagem ou selecione uma das sugestões abaixo para testar o fundo da página.</p>
+<input type="text" id="bgUrlInput" placeholder="https://exemplo.com/sua-imagem.jpg" class="w-full bg-artisan-brown border border-amber-900/60 rounded p-2.5 text-xs text-white mb-4 focus:outline-none focus:border-amber-500">
+<div class="space-y-2 mb-5">
+<span class="text-xs font-semibold text-amber-200 block mb-1">Opções Prontas:</span>
+<button onclick="setBg('https://images.unsplash.com/photo-1541167760496-1628856ab772?q=80&w=2000&auto=format&fit=crop')" class="w-full text-left text-xs bg-amber-950/50 hover:bg-amber-900/50 p-2 rounded border border-amber-900/30">
+🥖 1. Mosaico de Pães e Salgados Assados (Padrão)
+</button>
+<button onclick="setBg('https://images.unsplash.com/photo-1626803775151-61d756612f97?q=80&w=2000&auto=format&fit=crop')" class="w-full text-left text-xs bg-amber-950/50 hover:bg-amber-900/50 p-2 rounded border border-amber-900/30">
+🥟 2. Croissants & Empanadas Douradas
+</button>
+<button onclick="setBg('https://images.unsplash.com/photo-1608198093002-ad4e005484ec?q=80&w=2000&auto=format&fit=crop')" class="w-full text-left text-xs bg-amber-950/50 hover:bg-amber-900/50 p-2 rounded border border-amber-900/30">
+🥧 3. Torta Rustica & Quiches de Forno
+</button>
+</div>
+<div class="flex justify-end space-x-2">
+<button onclick="applyCustomBg()" class="px-4 py-2 bg-amber-700 hover:bg-amber-600 rounded text-xs font-semibold text-white">
+Aplicar Link
+</button>
+<button onclick="toggleImageCustomizer()" class="px-4 py-2 bg-neutral-800 hover:bg-neutral-700 rounded text-xs text-neutral-300">
+Fechar
+</button>
+</div>
+</div>
+</div>
+<!-- INTERACTIVE MENU MODAL ("Cardápio de Salgados") -->
+<div id="cardapioModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 opacity-0 pointer-events-none transition-all duration-300">
+<div class="relative w-full max-w-4xl bg-[#F5EBE0] text-[#3D2617] rounded-xl p-6 sm:p-10 shadow-2xl max-h-[90vh] overflow-y-auto border border-amber-200">
+<!-- Close Modal Button -->
+<button onclick="closeMenuModal()" class="absolute top-5 right-5 text-amber-900/70 hover:text-amber-950 text-3xl font-light w-10 h-10 flex items-center justify-center rounded-full hover:bg-amber-900/10 transition-all">
+&times;
+</button>
+<!-- Modal Header with Logo & Title -->
+<div class="text-center mb-8 border-b border-amber-900/20 pb-6">
+<div class="inline-flex items-center space-x-2 mb-2">
+<span class="text-amber-700 text-xl">🌾</span>
+<span class="font-serif-title font-bold text-lg tracking-wider uppercase text-[#4A3219]">Pão Dourado</span>
+</div>
+<h2 class="font-serif-title text-3xl sm:text-4xl font-bold text-[#2A1A10]">Cardápio de Salgados Artesanais</h2>
+<p class="font-sans-clean text-xs sm:text-sm text-[#6E4E37] mt-1">Sabor, crocância e ingredientes frescos selecionados diariamente</p>
+<!-- Category Pills -->
+<div class="flex flex-wrap justify-center gap-2 mt-5">
+<button onclick="filterCategory('all')" class="category-btn active-cat px-3 py-1.5 rounded-full text-xs font-medium bg-[#4A3219] text-white transition-all">Todos</button>
+<button onclick="filterCategory('folhados')" class="category-btn px-3 py-1.5 rounded-full text-xs font-medium bg-amber-900/10 text-[#4A3219] hover:bg-amber-900/20 transition-all">Folhados & Croissants</button>
+<button onclick="filterCategory('quiches')" class="category-btn px-3 py-1.5 rounded-full text-xs font-medium bg-amber-900/10 text-[#4A3219] hover:bg-amber-900/20 transition-all">Quiches & Tarteletes</button>
+<button onclick="filterCategory('assados')" class="category-btn px-3 py-1.5 rounded-full text-xs font-medium bg-amber-900/10 text-[#4A3219] hover:bg-amber-900/20 transition-all">Assados da Casa</button>
+</div>
+</div>
+<!-- Menu Items Grid -->
+<div id="menuGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 mb-8">
+<!-- Item 1 -->
+<div class="menu-item folhados bg-white/70 p-4 rounded-lg border border-amber-900/10 hover:border-amber-800/30 transition-all hover:shadow-md">
+<div class="flex justify-between items-baseline mb-1">
+<h3 class="font-serif-title font-bold text-base text-[#3A2213]">Esfiha Aberta Folhada de Carne</h3>
+<span class="font-sans-clean text-sm font-bold text-amber-800">R$ 12,50</span>
+</div>
+<p class="font-sans-clean text-xs text-[#6E4E37] leading-relaxed">
+Massa folhada levemente tostada, recheada com carne moída temperada com especiarias e raspas de limão siciliano.
+</p>
+</div>
+<!-- Item 2 -->
+<div class="menu-item quiches bg-white/70 p-4 rounded-lg border border-amber-900/10 hover:border-amber-800/30 transition-all hover:shadow-md">
+<div class="flex justify-between items-baseline mb-1">
+<h3 class="font-serif-title font-bold text-base text-[#3A2213]">Quiche de Espinafre com Ricota</h3>
+<span class="font-sans-clean text-sm font-bold text-amber-800">R$ 14,00</span>
+</div>
+<p class="font-sans-clean text-xs text-[#6E4E37] leading-relaxed">
+Massa podre amanteigada, recheio cremoso de ricota fresca, espinafre salteado e cobertura de queijo parmesão.
+</p>
+</div>
+<!-- Item 3 -->
+<div class="menu-item folhados bg-white/70 p-4 rounded-lg border border-amber-900/10 hover:border-amber-800/30 transition-all hover:shadow-md">
+<div class="flex justify-between items-baseline mb-1">
+<h3 class="font-serif-title font-bold text-base text-[#3A2213]">Croissant Presunto & Queijo Gruyère</h3>
+<span class="font-sans-clean text-sm font-bold text-amber-800">R$ 15,50</span>
+</div>
+<p class="font-sans-clean text-xs text-[#6E4E37] leading-relaxed">
+Massa folhada francesa super leve, recheada com presunto royale e queijo gruyère gratinado.
+</p>
+</div>
+<!-- Item 4 -->
+<div class="menu-item quiches bg-white/70 p-4 rounded-lg border border-amber-900/10 hover:border-amber-800/30 transition-all hover:shadow-md">
+<div class="flex justify-between items-baseline mb-1">
+<h3 class="font-serif-title font-bold text-base text-[#3A2213]">Tartelete de Frango com Requeijão</h3>
+<span class="font-sans-clean text-sm font-bold text-amber-800">R$ 11,00</span>
+</div>
+<p class="font-sans-clean text-xs text-[#6E4E37] leading-relaxed">
+Cestinha crocante recheada com frango desfiado temperado com ervas finas e requeijão cremoso gratinado.
+</p>
+</div>
+<!-- Item 5 -->
+<div class="menu-item assados bg-white/70 p-4 rounded-lg border border-amber-900/10 hover:border-amber-800/30 transition-all hover:shadow-md">
+<div class="flex justify-between items-baseline mb-1">
+<h3 class="font-serif-title font-bold text-base text-[#3A2213]">Empada Cremosa de Palmito</h3>
+<span class="font-sans-clean text-sm font-bold text-amber-800">R$ 9,50</span>
+</div>
+<p class="font-sans-clean text-xs text-[#6E4E37] leading-relaxed">
+Massa podre artesanal derretendo na boca com recheio abundante de palmito pupunha cremoso.
+</p>
+</div>
+<!-- Item 6 -->
+<div class="menu-item quiches bg-white/70 p-4 rounded-lg border border-amber-900/10 hover:border-amber-800/30 transition-all hover:shadow-md">
+<div class="flex justify-between items-baseline mb-1">
+<h3 class="font-serif-title font-bold text-base text-[#3A2213]">Mini Tarteletes Sortidas (Porção)</h3>
+<span class="font-sans-clean text-sm font-bold text-amber-800">R$ 18,00</span>
+</div>
+<p class="font-sans-clean text-xs text-[#6E4E37] leading-relaxed">
+Porção com 4 mini salgados variados (alho poró, quatro queijos, frango e caprese) perfeitos para degustar.
+</p>
+</div>
+<!-- Item 7 -->
+<div class="menu-item folhados bg-white/70 p-4 rounded-lg border border-amber-900/10 hover:border-amber-800/30 transition-all hover:shadow-md">
+<div class="flex justify-between items-baseline mb-1">
+<h3 class="font-serif-title font-bold text-base text-[#3A2213]">Folhado Quatro Queijos</h3>
+<span class="font-sans-clean text-sm font-bold text-amber-800">R$ 13,00</span>
+</div>
+<p class="font-sans-clean text-xs text-[#6E4E37] leading-relaxed">
+Folhado dourado com blend especial de muçarela, gorgonzola, provolone e catupiry.
+</p>
+</div>
+<!-- Item 8 -->
+<div class="menu-item assados bg-white/70 p-4 rounded-lg border border-amber-900/10 hover:border-amber-800/30 transition-all hover:shadow-md">
+<div class="flex justify-between items-baseline mb-1">
+<h3 class="font-serif-title font-bold text-base text-[#3A2213]">Enrolado de Peito de Peru & Ervas</h3>
+<span class="font-sans-clean text-sm font-bold text-amber-800">R$ 10,50</span>
+</div>
+<p class="font-sans-clean text-xs text-[#6E4E37] leading-relaxed">
+Massa macia assada com recheio leve de peito de peru defumado, queijo minas e toque de alecrim.
+</p>
+</div>
+</div>
+<!-- Footer Action Bar -->
+<div class="flex flex-col sm:flex-row items-center justify-between bg-[#3D2617] text-white p-4 sm:p-5 rounded-lg gap-4 shadow-md">
+<div class="text-center sm:text-left">
+<span class="block text-xs font-semibold uppercase text-amber-300 tracking-wider">Encomendas & Eventos</span>
+<p class="text-xs text-artisan-beige/90">Monte sua bandeja personalizada de salgados artesanais</p>
+</div>
+<button onclick="handleWhatsAppOrder()" class="px-6 py-3 bg-amber-600 hover:bg-amber-500 text-white font-sans-clean text-xs font-semibold tracking-wider uppercase rounded transition-colors shadow-lg flex items-center space-x-2">
+<span>📱 Pedir pelo WhatsApp</span>
+</button>
+</div>
+<div id="orderStatus" class="hidden mt-3 text-center text-xs font-medium text-emerald-800">
+✓ Texto do pedido copiado com sucesso! Redirecionando...
+</div>
+</div>
+</div>
+<!-- JavaScript Logic -->
+<script>
+// Modal Controls
+function openMenuModal() {
+const modal = document.getElementById('cardapioModal');
+modal.classList.remove('opacity-0', 'pointer-events-none');
+}
+function closeMenuModal() {
+const modal = document.getElementById('cardapioModal');
+modal.classList.add('opacity-0', 'pointer-events-none');
+}
+// Customizer Controls
+function toggleImageCustomizer() {
+const modal = document.getElementById('customizerModal');
+if (modal.classList.contains('opacity-0')) {
+modal.classList.remove('opacity-0', 'pointer-events-none');
+} else {
+modal.classList.add('opacity-0', 'pointer-events-none');
+}
+}
+function setBg(url) {
+const hero = document.getElementById('heroSection');
+hero.style.backgroundImage = `linear-gradient(105deg, rgba(30, 18, 10, 0.88) 0%, rgba(35, 21, 12, 0.65) 35%, rgba(40, 24, 14, 0.22) 70%, rgba(20, 12, 6, 0.08) 100%), url('${url}')`;
+toggleImageCustomizer();
+}
+function applyCustomBg() {
+const input = document.getElementById('bgUrlInput').value.trim();
+if (input) {
+setBg(input);
+}
+}
+// Filter Categories
+function filterCategory(cat) {
+const items = document.querySelectorAll('.menu-item');
+const buttons = document.querySelectorAll('.category-btn');
+buttons.forEach(btn => {
+btn.classList.remove('bg-[#4A3219]', 'text-white');
+btn.classList.add('bg-amber-900/10', 'text-[#4A3219]');
+});
+event.target.classList.remove('bg-amber-900/10', 'text-[#4A3219]');
+event.target.classList.add('bg-[#4A3219]', 'text-white');
+items.forEach(item => {
+if (cat === 'all' || item.classList.contains(cat)) {
+item.style.display = 'block';
+} else {
+item.style.display = 'none';
+}
+});
+}
+// WhatsApp Clipboard Interaction
+function handleWhatsAppOrder() {
+const msg = "Olá! Gostaria de fazer um pedido do cardápio de Salgados Artesanais da Padaria Pão Dourado.";
+const dummy = document.createElement("textarea");
+document.body.appendChild(dummy);
+dummy.value = msg;
+dummy.select();
+document.execCommand("copy");
+document.body.removeChild(dummy);
+const status = document.getElementById('orderStatus');
+status.classList.remove('hidden');
+setTimeout(() => {
+status.classList.add('hidden');
+}, 3500);
+}
+// Key Listeners
+document.addEventListener('keydown', function(e) {
+if (e.key === 'Escape') {
+closeMenuModal();
+const custModal = document.getElementById('customizerModal');
+if (!custModal.classList.contains('opacity-0')) {
+custModal.classList.add('opacity-0', 'pointer-events-none');
+}
+}
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Padaria Pão Dourado - Meu Pedido</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="meu-pedido.css">
+</head>
+<body>
+
+  <!-- Botão Principal que abre a aba -->
+  <button class="btn-meu-pedido" onclick="abrirAba()">
+    <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+      <path d="M19 13H28L29 27H18L19 13Z" fill="#F59E0B"/>
+      <path d="M21 13V11C21 9.89543 21.8954 9 23 9C24.1046 9 25 9.89543 25 11V13" stroke="#D97706" stroke-width="1.5"/>
+      <path d="M6 10H20L21 27H5L6 10Z" fill="#3B82F6"/>
+      <path d="M5.5 14H20.5" stroke="#60A5FA" stroke-width="1.2"/>
+      <path d="M10 10V7.5C10 5.84315 11.3431 4.5 13 4.5C14.6569 4.5 16 5.84315 16 7.5V10" stroke="#93C5FD" stroke-width="1.6"/>
+    </svg>
+    <span>Meu Pedido ( <span id="contadorCarrinho">0</span> )</span>
+  </button>
+
+  <!-- Botões apenas para demonstração/teste -->
+  <div class="area-teste">
+    <p>Testar interação no carrinho:</p>
+    <button class="btn-teste" onclick="adicionarExemplo('Pão Francês (10 un.)', 12.00)">+ Adicionar Pão Francês</button>
+    <button class="btn-teste" onclick="adicionarExemplo('Bolo de Cenoura', 22.50)">+ Adicionar Bolo de Cenoura</button>
+  </div>
+
+  <!-- Fundo Escuro -->
+  <div class="overlay" id="overlay" onclick="fecharAba()"></div>
+
+  <!-- Aba Lateral -->
+  <aside class="aba-pedido" id="abaPedido">
+    <div class="aba-header">
+      <div class="header-esquerda">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+          <path d="M19 13H28L29 27H18L19 13Z" fill="#F59E0B"/>
+          <path d="M21 13V11C21 9.89543 21.8954 9 23 9C24.1046 9 25 9.89543 25 11V13" stroke="#D97706" stroke-width="1.5"/>
+          <path d="M6 10H20L21 27H5L6 10Z" fill="#3B82F6"/>
+          <path d="M5.5 14H20.5" stroke="#60A5FA" stroke-width="1.2"/>
+          <path d="M10 10V7.5C10 5.84315 11.3431 4.5 13 4.5C14.6569 4.5 16 5.84315 16 7.5V10" stroke="#93C5FD" stroke-width="1.6"/>
+        </svg>
+        <div class="header-titulos">
+          <h2>Meu Pedido</h2>
+          <p>Padaria Pão Dourado Encomendas</p>
+        </div>
+      </div>
+      <button class="btn-fechar" onclick="fecharAba()" title="Fechar">&times;</button>
+    </div>
+
+    <div class="corpo-pedido" id="corpoPedido"></div>
+
+    <div class="aba-footer">
+      <div class="linha-taxa">
+        <span>Taxa de Entrega (Estimada)</span>
+        <span id="valorTaxa">R$ 7,90</span>
+      </div>
+      <div class="linha-total">
+        <span class="label-total">Total do Pedido:</span>
+        <span class="valor-total" id="valorTotal">R$ 0,00</span>
+      </div>
+      <button class="btn-whatsapp" onclick="enviarWhatsApp()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+          <line x1="12" y1="18" x2="12.01" y2="18"></line>
+        </svg>
+        FINALIZAR PEDIDO VIA WHATSAPP
+      </button>
+    </div>
+  </aside>
+
+  <script>
+    const TAXA_ENTREGA = 7.90;
+    const TELEFONE_PADARIA = "5511999999999"; // Substitua pelo WhatsApp da padaria (DDI + DDD + Número)
+
+    let carrinho = [];
+
+    const aba = document.getElementById('abaPedido');
+    const overlay = document.getElementById('overlay');
+    const corpoEl = document.getElementById('corpoPedido');
+    const totalEl = document.getElementById('valorTotal');
+    const contadorEl = document.getElementById('contadorCarrinho');
+
+    function abrirAba() {
+      aba.classList.add('aberta');
+      overlay.classList.add('ativo');
+    }
+
+    function fecharAba() {
+      aba.classList.remove('aberta');
+      overlay.classList.remove('ativo');
+    }
+
+    function formatarMoeda(valor) {
+      return `R$ ${valor.toFixed(2).replace('.', ',')}`;
+    }
+
+    function adicionarExemplo(nome, preco) {
+      const existente = carrinho.find(item => item.nome === nome);
+      if (existente) {
+        existente.qtd += 1;
+      } else {
+        carrinho.push({ id: Date.now() + Math.random(), nome, preco, qtd: 1 });
+      }
+      renderizarCarrinho();
+      abrirAba();
+    }
+
+    function alterarQtd(id, delta) {
+      const item = carrinho.find(p => p.id === id);
+      if (!item) return;
+      item.qtd += delta;
+      if (item.qtd <= 0) {
+        carrinho = carrinho.filter(p => p.id !== id);
+      }
+      renderizarCarrinho();
+    }
+
+    function renderizarCarrinho() {
+      const totalItens = carrinho.reduce((acc, item) => acc + item.qtd, 0);
+      if (contadorEl) {
+        contadorEl.textContent = totalItens;
+      }
+
+      if (carrinho.length === 0) {
+        corpoEl.innerHTML = `
+          <div class="estado-vazio">
+            <div class="icone-pao">🥖</div>
+            <h3>Seu carrinho de encomendas está vazio.</h3>
+            <p>Adicione os itens acima para montar o seu pedido!</p>
+          </div>
+        `;
+        totalEl.textContent = "R$ 0,00";
+        return;
+      }
+
+      let subtotalItens = 0;
+      let htmlItens = '<div>';
+      carrinho.forEach(item => {
+        const totalItem = item.preco * item.qtd;
+        subtotalItens += totalItem;
+        htmlItens += `
+          <div class="item-pedido">
+            <div class="item-info">
+              <h4>${item.nome}</h4>
+              <span>${formatarMoeda(totalItem)}</span>
+            </div>
+            <div class="controles-qtd">
+              <button onclick="alterarQtd(${item.id}, -1)">−</button>
+              <span>${item.qtd}</span>
+              <button onclick="alterarQtd(${item.id}, 1)">+</button>
+            </div>
+          </div>
+        `;
+      });
+      htmlItens += '</div>';
+      corpoEl.innerHTML = htmlItens;
+      const totalFinal = subtotalItens + TAXA_ENTREGA;
+      totalEl.textContent = formatarMoeda(totalFinal);
+    }
+
+    function enviarWhatsApp() {
+      if (carrinho.length === 0) {
+        alert("Seu carrinho de encomendas está vazio!");
+        return;
+      }
+      let mensagem = "Novo Pedido - Padaria Pão Dourado\n\n";
+      let subtotal = 0;
+      carrinho.forEach(item => {
+        const valorItem = item.preco * item.qtd;
+        subtotal += valorItem;
+        mensagem += `• ${item.qtd}x ${item.nome} - ${formatarMoeda(valorItem)}\n`;
+      });
+      mensagem += `\nTaxa de Entrega: ${formatarMoeda(TAXA_ENTREGA)}`;
+      mensagem += `\nTotal do Pedido: ${formatarMoeda(subtotal + TAXA_ENTREGA)}`;
+
+      const url = `https://wa.me/${TELEFONE_PADARIA}?text=${encodeURIComponent(mensagem)}`;
+      window.open(url, '_blank');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') fecharAba();
+    });
+
+    renderizarCarrinho();
+  </script>
+</body>
+</html>

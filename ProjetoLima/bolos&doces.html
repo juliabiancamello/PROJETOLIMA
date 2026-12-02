@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Encomendas — Padaria Pão Dourado</title>
+  <link rel="stylesheet" href="auxilio1.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Serif+Display&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="salgados&paes.css">
+</head>
+<body>
+
+
+
+  
+  <div class="utility-bar">
+    <div class="delivery-pill">
+      <button class="delivery-mode-btn active" onclick="setDeliveryMode(this)">🛵 Delivery/entrega</button>
+      <button class="delivery-mode-btn" onclick="setDeliveryMode(this)">📍 Retirada na loja</button>
+      <span class="cep-divider"></span>
+      <span class="cep-text">18200-001</span>
+    </div>
+
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="Buscar delícias..." onkeyup="filterCards()">
+    </div>
+
+    <button class="btn-meu-pedido" onclick="openWhatsAppCart()">
+      🛍️ Meu Pedido (<span id="cartCount">0</span>)
+    </button>
+  </div>
+
+
+  <div class="category-strip">
+    <button class="cat-pill-btn active" onclick="selectCategory(this, 'Ofertas & Destaques')">Ofertas &amp; Destaques</button>
+    <button class="cat-pill-btn" onclick="selectCategory(this, 'Combos & Kits Festas')">Combos &amp; Kits Festas</button>
+    <button class="cat-pill-btn" onclick="selectCategory(this, 'Salgados & Pães')">Salgados &amp; Pães</button>
+    <button class="cat-pill-btn" onclick="selectCategory(this, 'Doces & Bolos')">Doces &amp; Bolos</button>
+    <button class="cat-pill-btn" onclick="selectCategory(this, 'Bebidas & Complementos')">Bebidas &amp; Complementos</button>
+  </div>
+
+ 
+  <main class="main-catalog-container">
+   
+    <section class="promo-banner-box">
+      <div class="promo-banner-left">
+        <h1>Sua reunião com o melhor<br>artesanal</h1>
+        <p>Oferecemos soluções completas em coffee breaks, reuniões e eventos para empresas de todos os portes com pontualidade garantida.</p>
+      </div>
+
+      <a href="https://wa.me/5515999999999?text=Olá!%20Gostaria%20de%20um%20orçamento%20customizado%20para%20encomenda." target="_blank" class="whatsapp-quote-box">
+        <div class="whatsapp-icon-circle">!</div>
+        <span>Precisa de orçamento customizado?<br><strong>Nos contate pelo WhatsApp</strong></span>
+      </a>
+    </section>
+
+   
+    <div class="section-list-header">
+      <h2 id="sectionHeading">Ofertas &amp; Destaques</h2>
+      <small id="itemsCountLabel">Exibindo 3 itens disponíveis para encomenda</small>
+    </div>
+
+    <section class="cards-grid" id="cardsGrid">
+  
+      <article class="order-card" data-name="Bolo de Cenoura com Cobertura de Ganache">
+        <div class="order-card-image-box">
+          <span class="image-top-badge">Bolo de Cenoura com Cobertura de Ganache</span>
+          <img src="https://s2-receitas.glbimg.com/lOcV-lehDF3D-8oNwcYjZoHdMLk=/0x0:620x372/984x0/smart/filters:strip_icc()/s.glbimg.com/po/rc/media/2014/09/16/13_59_45_694_receita_bolo_de_cenoura_trufado.jpg" alt="Kit Treinamento & Workshop">
+        </div>
+        <div class="order-card-body">
+          <div>
+            <div class="card-meta-row">
+              <span class="card-category-label">Doces</span>
+              <div class="card-yield-group">
+                <span class="yield-pill">🕒 10 a 12 fatias</span>
+                <span class="rating-tag"><span>★</span> 4.9</span>
+              </div>
+            </div>
+            <h3 class="order-card-title">Bolo de Cenoura com Cobertura de Ganache</h3>
+            <p class="order-card-desc">Massa fofinha de cenoura frescas coberta com uma generosa camada de ganache cremosa de chocolate belga 50%.</p>
+          </div>
+
+          <div class="order-card-footer">
+            <span class="card-price">R$ 65.00</span>
+            <div class="card-actions-stack">
+              <button class="btn-add-item" onclick="addCardToCart(this)">+ Adicionar</button>
+              <div class="qty-stepper">
+                <button class="qty-btn plus" onclick="changeQty(this, 1)">+</button>
+                <span class="qty-val">1</span>
+                <button class="qty-btn minus" onclick="changeQty(this, -1)">-</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    
+      <article class="order-card" data-name="Caixa de Cookies Recheados Premium(8u)">
+        <div class="order-card-image-box">
+          <span class="image-top-badge">Caixa de Cookies Recheados Premium(8u)</span>
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTWN5w7zb7fYEy9P8YAGB7Pk2RLDa8zAuMgw4M2HFj3tM7i3IUEd8kM8QE&s=10" alt="Cento de Mini Croissants Folhados">
+        </div>
+        <div class="order-card-body">
+          <div>
+            <div class="card-meta-row">
+              <span class="card-category-label">Doces</span>
+              <div class="card-yield-group">
+                <span class="yield-pill">🕒 4 a 8 pessoas</span>
+                <span class="rating-tag"><span>★</span> 4.9</span>
+              </div>
+            </div>
+            <h3 class="order-card-title">Caixa de Cookies Recheados Premium(8u)</h3>
+            <p class="order-card-desc">Cookies crocantes por fora e macios por dentro recheados com Nutella cremoso e gotas de chocolate meio amargo.</p>
+          </div>
+
+          <div class="order-card-footer">
+            <span class="card-price">R$ 48,90</span>
+            <div class="card-actions-stack">
+              <button class="btn-add-item" onclick="addCardToCart(this)">+ Adicionar</button>
+              <div class="qty-stepper">
+                <button class="qty-btn plus" onclick="changeQty(this, 1)">+</button>
+                <span class="qty-val">1</span>
+                <button class="qty-btn minus" onclick="changeQty(this, -1)">-</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+
+  
+      <article class="order-card" data-name="Tortinha de Morango com Creme Patissiere">
+        <div class="order-card-image-box">
+          <span class="image-top-badge">Tortinha de Morango com Creme Patissiere</span>
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQx6TRJO7E0NvIDKwgOchoSl173rg9fFF-zYuITiWMofvM-zTG7czqdx4vn&s=10" alt="Tortinha de Morango com Creme Patissiere">
+        </div>
+        <div class="order-card-body">
+          <div>
+            <div class="card-meta-row">
+              <span class="card-category-label">Doces</span>
+              <div class="card-yield-group">
+                <span class="yield-pill">🕒 6 unidades</span>
+                <span class="rating-tag"><span>★</span> 4.7</span>
+              </div>
+            </div>
+            <h3 class="order-card-title">Tortinha de Morango com Creme Patissiere</h3>
+            <p class="order-card-desc">Massa sablée crocante, creme patissier de baunilha de Madagascar e morangos frescos selecionados.</p>
+          </div>
+
+          <div class="order-card-footer">
+            <span class="card-price">R$ 41,99</span>
+            <div class="card-actions-stack">
+              <button class="btn-add-item" onclick="addCardToCart(this)">+ Adicionar</button>
+              <div class="qty-stepper">
+                <button class="qty-btn plus" onclick="changeQty(this, 1)">+</button>
+                <span class="qty-val">1</span>
+                <button class="qty-btn minus" onclick="changeQty(this, -1)">-</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    let cartTotal = 0;
+
+    function setDeliveryMode(btn) {
+      document.querySelectorAll('.delivery-mode-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function selectCategory(btn, title) {
+      document.querySelectorAll('.cat-pill-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('sectionHeading').textContent = title;
+    }
+
+    function changeQty(btn, delta) {
+      const span = btn.parentElement.querySelector('.qty-val');
+      let current = parseInt(span.textContent, 10);
+      current = Math.max(1, current + delta);
+      span.textContent = current;
+    }
+
+    function addCardToCart(btn) {
+      const qty = parseInt(btn.parentElement.querySelector('.qty-val').textContent, 10);
+      cartTotal += qty;
+      document.getElementById('cartCount').textContent = cartTotal;
+      btn.textContent = '✓ Adicionado';
+      setTimeout(() => {
+        btn.textContent = '⊕ Adicionar';
+      }, 1000);
+    }
+
+    function filterCards() {
+      const term = document.getElementById('searchInput').value.toLowerCase();
+      const cards = document.querySelectorAll('.order-card');
+      let visible = 0;
+      cards.forEach(card => {
+        const name = card.getAttribute('data-name').toLowerCase();
+        if (name.includes(term)) {
+          card.style.display = 'flex';
+          visible++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+      document.getElementById('itemsCountLabel').textContent = `Exibindo ${visible} ${visible === 1 ? 'item disponível' : 'itens disponíveis'} para encomenda`;
+    }
+
+    function openWhatsAppCart() {
+      window.open('https://wa.me/5515999999999?text=Olá!%20Gostaria%20de%20finalizar%20minha%20encomenda.', '_blank');
+    }
+  </script>
+
+</body>
+</html>

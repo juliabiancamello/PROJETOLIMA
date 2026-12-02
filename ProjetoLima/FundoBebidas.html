@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Padaria Pão Dourado - Bebidas Artesanais</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { width: 100vw; height: 100vh; overflow: hidden; font-family: 'Cormorant Garamond', serif; }
+
+        .page-wrapper {
+            width: 100vw;
+            height: 100vh;
+            background-image: url('fundo_bebidas.jpg'); /* <-- SE NA BARRA DO VS CODE ESTIVER .png OU OUTRO NOME, MUDE AQUI */
+            background-size: 100% 100%;
+            background-position: center;
+            background-repeat: no-repeat;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .nav-bar {
+            width: 100%; height: 4.5vw; display: flex; align-items: center; justify-content: space-between;
+            padding: 0 3.5vw 0 6vw; background-color: rgba(247, 242, 234, 0.94); position: relative; z-index: 10;
+        }
+        .nav-left { display: flex; align-items: center; }
+        .brand-card {
+            background-color: #fbf8f3; padding: 0.8vw 1.8vw; border-bottom-left-radius: 6px; border-bottom-right-radius: 6px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); display: flex; flex-direction: column; align-items: center; margin-top: 1.2vw;
+        }
+        .brand-subtitle { font-size: 0.65vw; color: #8c6d3b; font-weight: 600; margin-top: 2px; }
+        .brand-name { font-size: 1.35vw; font-weight: 700; color: #4a321f; line-height: 1; }
+        .vertical-divider { width: 1px; height: 2.2vw; background-color: #d1c4b2; margin: 0 1.8vw; }
+        .menu-links { display: flex; list-style: none; gap: 2.2vw; }
+        .menu-links a { text-decoration: none; color: #4a321f; font-size: 1.05vw; font-weight: 600; }
+        .menu-links a.active { border-bottom: 1.5px solid #4a321f; padding-bottom: 2px; }
+
+        .hero-content {
+            flex: 1; padding-left: 12.5vw; padding-top: 6vh; display: flex; flex-direction: column; align-items: flex-start;
+        }
+        .text-backdrop {
+            background: radial-gradient(circle, rgba(45, 28, 16, 0.45) 0%, rgba(45, 28, 16, 0) 75%);
+            padding: 2vw; margin-left: -2vw; border-radius: 12px;
+        }
+        .subtitle-tag { font-size: 1.25vw; color: #e6d5b8; display: block; margin-bottom: 1vh; letter-spacing: 0.5px; }
+        .main-heading { font-size: 4.2vw; color: #ffffff; font-weight: 700; line-height: 1.02; margin-bottom: 2vh; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5); }
+        .description-text { font-size: 0.95vw; color: #f0e6d8; line-height: 1.45; margin-bottom: 3vh; max-width: 22vw; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6); }
+        .btn-cardapio {
+            display: inline-flex; align-items: center; gap: 0.6vw; padding: 0.75vw 1.8vw;
+            background-color: rgba(163, 138, 114, 0.78); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 4px; font-family: 'Montserrat', sans-serif; font-size: 0.75vw; font-weight: 500;
+            text-decoration: none; letter-spacing: 1px; backdrop-filter: blur(4px); transition: 0.3s;
+        }
+        .btn-cardapio:hover { background-color: rgba(163, 138, 114, 1); }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <header class="nav-bar">
+            <div class="nav-left">
+                <div class="brand-card">
+                    <svg width="26" height="16" viewBox="0 0 60 30" fill="#8c6d3b">
+                        <path d="M5,25 Q25,5 55,5 M15,22 Q30,10 50,10" stroke="#8c6d3b" stroke-width="3" fill="none" stroke-linecap="round"/>
+                    </svg>
+                    <span class="brand-subtitle">Padaria</span>
+                    <span class="brand-name">Pão Dourado</span>
+                </div>
+                <div class="vertical-divider"></div>
+                <nav>
+                    <ul class="menu-links">
+                        <li><a href="#">Início</a></li>
+                        <li><a href="#" class="active">Cardápio</a></li>
+                        <li><a href="#">Encomendas</a></li>
+                        <li><a href="#">Receitas</a></li>
+                        <li><a href="#">Serviços</a></li>
+                        <li><a href="#">Feedback</a></li>
+                        <li><a href="#">Redes</a></li>
+                        <li><a href="#">Sobre</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <svg width="45" height="30" viewBox="0 0 100 60" fill="#8c6d3b">
+                <path d="M10,50 Q30,20 90,10 M25,42 Q45,22 80,18 M40,35 Q60,25 75,22" stroke="#8c6d3b" stroke-width="4" fill="none" stroke-linecap="round"/>
+            </svg>
+        </header>
+
+        <main class="hero-content">
+            <div class="text-backdrop">
+                <span class="subtitle-tag">Bebidas Artesanais</span>
+                <h1 class="main-heading">Mais sabor<br>para o seu dia</h1>
+                <p class="description-text">Cafés especiais, sucos naturais e muito mais. Bebidas feitas com ingredientes selecionados, para momentos ainda mais especiais.</p>
+                <a href="#" class="btn-cardapio">VER CARDÁPIO &rarr;</a>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,194 @@
+
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+html, body {
+width: 100vw;
+height: 100vh;
+overflow: hidden;
+font-family: 'Cormorant Garamond', serif;
+background-color: #f4ece1;
+}
+
+.page-wrapper {
+width: 100vw;
+height: 100vh;
+
+background-image: url('fundoces.jpg');
+background-size: 100% 100%;
+background-position: center;
+background-repeat: no-repeat;
+position: relative;
+display: flex;
+flex-direction: column;
+}
+
+.nav-bar {
+width: 100%;
+height: 4.5vw;
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding: 0 3.5vw 0 6vw;
+background-color: rgba(251, 248, 243, 0.94);
+border-bottom: 1px solid rgba(140, 109, 59, 0.15);
+position: relative;
+z-index: 10;
+}
+.nav-left {
+display: flex;
+align-items: center;
+}
+.brand-card {
+background-color: #fbf8f3;
+padding: 0.7vw 1.8vw;
+border-bottom-left-radius: 6px;
+border-bottom-right-radius: 6px;
+box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+display: flex;
+flex-direction: column;
+align-items: center;
+margin-top: 1.2vw;
+}
+.brand-subtitle {
+font-size: 0.65vw;
+color: #8c6d3b;
+font-weight: 600;
+margin-top: 2px;
+}
+.brand-name {
+font-size: 1.35vw;
+font-weight: 700;
+color: #6b4c2a;
+line-height: 1;
+}
+.vertical-divider {
+width: 1px;
+height: 2.2vw;
+background-color: #d1c4b2;
+margin: 0 1.8vw;
+}
+.menu-links {
+display: flex;
+list-style: none;
+gap: 2.2vw;
+}
+.menu-links a {
+text-decoration: none;
+color: #4a321f;
+font-size: 1.05vw;
+font-weight: 600;
+}
+.menu-links a.active {
+border-bottom: 1.5px solid #4a321f;
+padding-bottom: 2px;
+}
+
+.menu-header {
+display: flex;
+align-items: center;
+justify-content: flex-start;
+padding-left: 9.5vw;
+margin-top: 2.2vh;
+margin-bottom: 3.5vh;
+}
+.main-logo-box {
+display: flex;
+flex-direction: column;
+align-items: center;
+padding-right: 4vw;
+}
+.main-logo-title {
+font-size: 1.65vw;
+font-weight: 700;
+color: #3d2817;
+letter-spacing: 0.5px;
+line-height: 1;
+margin-top: 3px;
+}
+.main-logo-sub {
+font-family: 'Montserrat', sans-serif;
+font-size: 0.58vw;
+font-weight: 600;
+letter-spacing: 3.2px;
+color: #5c432d;
+margin-top: 5px;
+}
+.category-title-box {
+display: flex;
+flex-direction: column;
+align-items: center;
+}
+.category-title {
+font-family: 'Alex Brush', cursive;
+font-size: 5.4vw;
+font-weight: 400;
+color: #3d2817;
+line-height: 0.9;
+}
+
+.menu-columns-container {
+width: 57vw;
+margin-left: 22.5vw;
+display: grid;
+grid-template-columns: 1fr 1fr;
+position: relative;
+}
+
+.menu-columns-container::after {
+content: "";
+position: absolute;
+top: 0;
+bottom: 0;
+left: 50%;
+width: 1px;
+background-color: rgba(140, 109, 59, 0.35);
+}
+.menu-column {
+display: flex;
+flex-direction: column;
+gap: 2.1vh;
+}
+.menu-column.left {
+padding-right: 1.6vw;
+}
+.menu-column.right {
+padding-left: 1.6vw;
+}
+.menu-item {
+display: flex;
+flex-direction: column;
+}
+.item-top-row {
+display: flex;
+align-items: baseline;
+justify-content: space-between;
+width: 100%;
+}
+.item-name {
+font-size: 1.22vw;
+font-weight: 700;
+color: #2c1a0e;
+white-space: nowrap;
+}
+.item-dots {
+flex: 1;
+border-bottom: 1.5px dotted #a68d68;
+margin: 0 6px;
+position: relative;
+top: -4px;
+}
+.item-price {
+font-size: 1.12vw;
+font-weight: 700;
+color: #2c1a0e;
+white-space: nowrap;
+}
+.item-desc {
+font-size: 0.92vw;
+font-style: italic;
+color: #4a3728;
+margin-top: 1px;
+}
